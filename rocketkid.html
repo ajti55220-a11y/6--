@@ -1,0 +1,2689 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Программирование для детей: с чего начать и как вовлечь — Блог RocketKid</title>
+    <!-- Подключение шрифтов Inter, Plus Jakarta Sans и JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            indigo: '#4F46E5',
+                            indigoDark: '#4338CA',
+                            indigoLight: '#EEF2FF',
+                            coral: '#FF6B35',
+                            coralDark: '#E85520',
+                            mint: '#10B981',
+                            mintLight: '#ECFDF5',
+                            dark: '#0F172A',
+                            muted: '#475569',
+                            surface: '#F8FAFC',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(15, 23, 42, 0.08)',
+                        'glow': '0 12px 30px -6px rgba(79, 70, 229, 0.35)',
+                        'coral-glow': '0 12px 28px -6px rgba(255, 107, 53, 0.4)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            transition: background-color 0.35s ease, color 0.35s ease;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, .font-display {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+        }
+        .toc-link.active {
+            color: #4F46E5;
+            font-weight: 700;
+            background-color: #EEF2FF;
+            border-left-color: #4F46E5;
+        }
+        .dark .toc-link.active {
+            color: #A5B4FC;
+            background-color: rgba(79, 70, 229, 0.22);
+            border-left-color: #818CF8;
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-9px) rotate(2deg); }
+        }
+        .animate-float {
+            animation: floatSlow 5s ease-in-out infinite;
+        }
+        .animate-float-delayed {
+            animation: floatSlow 6s ease-in-out 1.4s infinite;
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.9); opacity: 0; }
+            70% { transform: scale(1.03); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: popIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .reveal-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .accordion-content {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.3s ease-out;
+        }
+        .accordion-item.open .accordion-content {
+            grid-template-rows: 1fr;
+        }
+        .accordion-inner {
+            overflow: hidden;
+        }
+        .accordion-item.open .accordion-icon {
+            transform: rotate(180deg);
+        }
+        .scratch-block {
+            box-shadow: inset 0 -3px 0 rgba(0,0,0,0.2), 0 4px 10px rgba(0,0,0,0.08);
+            transition: transform 0.15s ease, filter 0.15s ease;
+        }
+        .scratch-block:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.05);
+        }
+        .scratch-block.executing {
+            outline: 3px solid #FBBF24;
+            transform: scale(1.03);
+        }
+        .xray-line.active-line {
+            background-color: rgba(251, 191, 36, 0.22);
+            border-left: 3px solid #FBBF24;
+            color: #FDE68A;
+        }
+        .confetti-piece {
+            position: fixed;
+            width: 9px;
+            height: 9px;
+            z-index: 9999;
+            pointer-events: none;
+            animation: confettiFall 2.6s ease-out forwards;
+        }
+        @keyframes confettiFall {
+            0% { transform: translateY(-20px) rotate(0deg) scale(1); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg) scale(0.4); opacity: 0; }
+        }
+    </style>
+</head>
+<body class="bg-brand-surface text-brand-dark dark:bg-[#090D1A] dark:text-slate-100 antialiased selection:bg-brand-indigo selection:text-white pb-16 lg:pb-0">
+
+    <!-- Полоса прогресса чтения у самого верхнего края -->
+    <div class="fixed top-0 left-0 right-0 h-1.5 z-50 bg-slate-200/70 dark:bg-slate-800">
+        <div id="readingProgressBar" class="h-full w-0 bg-gradient-to-r from-brand-indigo via-purple-500 to-brand-coral transition-all duration-150"></div>
+    </div>
+
+    <!-- ==================== 1. ФИКСИРОВАННАЯ ШАПКА (HEADER) ==================== -->
+    <header class="fixed top-1.5 left-0 right-0 z-40 bg-white/95 dark:bg-[#0F172A]/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between py-2.5 sm:py-3 gap-2">
+                <!-- Логотип RocketKid -->
+                <a href="#" class="flex items-center gap-2.5 group shrink-0">
+                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-brand-indigo to-purple-500 flex items-center justify-center text-white shadow-glow group-hover:scale-105 transition-transform">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/>
+                            <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/>
+                            <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/>
+                            <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-brand-dark dark:text-white block leading-none">Rocket<span class="text-brand-indigo dark:text-indigo-400">Kid</span></span>
+                        <span class="text-[10px] font-bold text-brand-muted dark:text-slate-400 tracking-wider uppercase">IT-школа для детей</span>
+                    </div>
+                </a>
+
+                <!-- Десктопная навигация с выпадающим меню курсов -->
+                <nav class="hidden xl:flex items-center gap-5 text-[14px] font-semibold text-brand-dark dark:text-slate-200">
+                    <!-- Выпадающее меню курсов -->
+                    <div class="relative group">
+                        <button class="flex items-center gap-1.5 py-2 hover:text-brand-indigo dark:hover:text-indigo-400 transition-colors cursor-pointer">
+                            <span>Курсы</span>
+                            <svg class="w-4 h-4 transition-transform group-hover:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                        <div class="absolute left-0 top-full pt-2 w-72 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-700 shadow-2xl p-2.5 space-y-1">
+                                <a href="#courses-section" onclick="filterCourses('6-8')" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-indigo-50 dark:hover:bg-slate-800 transition-colors">
+                                    <span class="font-bold text-xs text-brand-dark dark:text-white">🐱 Scratch & Логика</span>
+                                    <span class="text-[11px] font-semibold text-amber-600 bg-amber-100 dark:bg-amber-950/60 px-2 py-0.5 rounded-md">6–8 лет</span>
+                                </a>
+                                <a href="#courses-section" onclick="filterCourses('9-11')" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-indigo-50 dark:hover:bg-slate-800 transition-colors">
+                                    <span class="font-bold text-xs text-brand-dark dark:text-white">🎮 Roblox Studio (Lua)</span>
+                                    <span class="text-[11px] font-semibold text-emerald-600 bg-emerald-100 dark:bg-emerald-950/60 px-2 py-0.5 rounded-md">9–11 лет</span>
+                                </a>
+                                <a href="#courses-section" onclick="filterCourses('9-11')" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-indigo-50 dark:hover:bg-slate-800 transition-colors">
+                                    <span class="font-bold text-xs text-brand-dark dark:text-white">⛏️ Minecraft Education</span>
+                                    <span class="text-[11px] font-semibold text-emerald-600 bg-emerald-100 dark:bg-emerald-950/60 px-2 py-0.5 rounded-md">8–11 лет</span>
+                                </a>
+                                <a href="#courses-section" onclick="filterCourses('12-16')" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-indigo-50 dark:hover:bg-slate-800 transition-colors">
+                                    <span class="font-bold text-xs text-brand-dark dark:text-white">🐍 Python и AI-боты</span>
+                                    <span class="text-[11px] font-semibold text-indigo-600 bg-indigo-100 dark:bg-indigo-950/60 px-2 py-0.5 rounded-md">12–16 лет</span>
+                                </a>
+                                <a href="#courses-section" onclick="filterCourses('12-16')" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-indigo-50 dark:hover:bg-slate-800 transition-colors">
+                                    <span class="font-bold text-xs text-brand-dark dark:text-white">🕹️ Unity 3D & C#</span>
+                                    <span class="text-[11px] font-semibold text-indigo-600 bg-indigo-100 dark:bg-indigo-950/60 px-2 py-0.5 rounded-md">12–16 лет</span>
+                                </a>
+                                <a href="#courses-section" onclick="filterCourses('12-16')" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-indigo-50 dark:hover:bg-slate-800 transition-colors">
+                                    <span class="font-bold text-xs text-brand-dark dark:text-white">🌐 Веб-разработка</span>
+                                    <span class="text-[11px] font-semibold text-indigo-600 bg-indigo-100 dark:bg-indigo-950/60 px-2 py-0.5 rounded-md">12–16 лет</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="#sandbox-section" class="flex items-center gap-1.5 text-brand-indigo dark:text-indigo-300 bg-brand-indigoLight dark:bg-indigo-950/70 px-3 py-1.5 rounded-full hover:bg-indigo-100 dark:hover:bg-indigo-900/70 transition-colors">
+                        <span>🚀</span>
+                        <span>Песочница + X-Ray</span>
+                    </a>
+                    <a href="#debug-section" class="hover:text-brand-indigo dark:hover:text-indigo-400 transition-colors">Почини баг!</a>
+                    <a href="#wizard-section" class="hover:text-brand-indigo dark:hover:text-indigo-400 transition-colors">Подбор курса</a>
+                    <a href="#certificate-section" class="hover:text-brand-indigo dark:hover:text-indigo-400 transition-colors">Сертификат</a>
+                </nav>
+
+                <!-- Правая панель: XP-ранг, Тема, Звук и CTA -->
+                <div class="flex items-center gap-2 sm:gap-2.5">
+                    <!-- Трекер XP и Ранга -->
+                    <button onclick="showXpSummaryModal()" class="flex items-center gap-2 px-2.5 sm:px-3 py-1.5 rounded-2xl bg-gradient-to-r from-indigo-50 to-amber-50 dark:from-indigo-950/80 dark:to-amber-950/50 border border-indigo-200/80 dark:border-indigo-700/50 hover:shadow-sm transition-all cursor-pointer text-left" title="Нажмите, чтобы посмотреть таблицу XP">
+                        <span class="text-base">🏆</span>
+                        <div class="leading-tight">
+                            <span id="xpPointsDisplay" class="font-mono font-bold text-xs sm:text-sm text-brand-indigo dark:text-indigo-300 block">0 XP</span>
+                            <span id="xpRankDisplay" class="hidden md:block text-[10px] font-bold text-brand-muted dark:text-slate-400">Новичок</span>
+                        </div>
+                    </button>
+
+                    <!-- Переключатель темы (Дневной кампус / Космическая ночь) -->
+                    <button id="themeToggleBtn" onclick="toggleTheme()" class="flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200/80 dark:hover:bg-slate-700 text-xs font-bold text-brand-dark dark:text-slate-200 transition-colors cursor-pointer" title="Переключить тему оформления">
+                        <span id="themeIcon">☀️</span>
+                        <span id="themeLabel" class="hidden lg:inline">Дневной кампус</span>
+                    </button>
+
+                    <!-- Переключатель 8-битного звука (Web Audio API) -->
+                    <button id="soundToggleBtn" onclick="toggleSound()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200/80 dark:hover:bg-slate-700 text-brand-dark dark:text-slate-200 transition-colors cursor-pointer" title="Включить/выключить 8-битные звуки">
+                        <span id="soundIcon" class="text-sm">🔊</span>
+                    </button>
+
+                    <!-- CTA кнопка -->
+                    <button onclick="openTrialModal('Запись из шапки сайта')" class="hidden sm:inline-flex px-4 py-2.5 rounded-2xl bg-brand-coral hover:bg-brand-coralDark text-white font-bold text-xs sm:text-sm shadow-coral-glow hover:-translate-y-0.5 transition-all cursor-pointer shrink-0">
+                        Бесплатный пробный урок
+                    </button>
+
+                    <!-- Кнопка мобильного меню -->
+                    <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="xl:hidden p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-brand-dark dark:text-white hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors" aria-label="Открыть меню">
+                        <svg id="menuIconOpen" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                        <svg id="menuIconClose" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Выпадающее мобильное меню -->
+        <div id="mobileMenu" class="hidden xl:hidden bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800 px-4 pt-3 pb-6 shadow-2xl">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-sm font-semibold">
+                <a href="#why-code" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800">1. Зачем ребёнку код</a>
+                <a href="#readiness-check" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800">2. Чек-лист готовности (6 пунктов)</a>
+                <a href="#sandbox-section" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-brand-indigoLight dark:bg-indigo-950/80 text-brand-indigo dark:text-indigo-300">🚀 3. Scratch-песочница + X-Ray</a>
+                <a href="#tools-section" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800">4. Сравнение языков и сред</a>
+                <a href="#debug-section" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800">🐞 5. Лаборатория «Почини баг!»</a>
+                <a href="#wizard-section" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800">🧭 6. Подбор маршрута за 20 сек</a>
+                <a href="#timeline-section" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800">📈 7. Прогресс 1 / 3 / 6 / 12 мес</a>
+                <a href="#projects-section" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800">🎮 8. Живые проекты учеников</a>
+                <a href="#parents-section" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800">💬 9. Симулятор диалога и курсы</a>
+                <a href="#certificate-section" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800">🏅 10. Генератор сертификата PNG</a>
+            </div>
+            <div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800">
+                <button onclick="toggleMobileMenu(); openTrialModal('Мобильное меню')" class="w-full py-3 px-5 rounded-xl bg-brand-coral text-white font-bold text-sm text-center shadow-coral-glow">
+                    Записаться на бесплатный пробный урок
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO-БЛОК СТАТЬИ ==================== -->
+    <main class="pt-24 sm:pt-28 pb-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Хлебные крошки -->
+            <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-brand-muted dark:text-slate-400 mb-6">
+                <a href="#" class="hover:text-brand-indigo dark:hover:text-indigo-400 transition-colors">Онлайн-школа</a>
+                <span class="text-slate-300 dark:text-slate-700">/</span>
+                <a href="#" class="hover:text-brand-indigo dark:hover:text-indigo-400 transition-colors">Блог</a>
+                <span class="text-slate-300 dark:text-slate-700">/</span>
+                <span class="text-brand-dark dark:text-slate-200 font-semibold truncate max-w-[260px] sm:max-w-none">Программирование для детей: с чего начать</span>
+            </nav>
+
+            <!-- Hero Grid -->
+            <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center mb-14 lg:mb-20">
+                <div class="lg:col-span-7 space-y-5">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-indigoLight dark:bg-indigo-950/90 text-brand-indigo dark:text-indigo-300 font-bold text-xs">
+                            <span class="w-2 h-2 rounded-full bg-brand-indigo dark:bg-indigo-400"></span>
+                            Интерактивный гайд для родителей
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-mintLight dark:bg-emerald-950/80 text-brand-mint font-bold text-xs">
+                            ✓ Проверено методистами • 2026
+                        </span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-4xl lg:text-[46px] font-extrabold text-brand-dark dark:text-white leading-[1.15] tracking-tight">
+                        Программирование для детей: с чего начать и как вовлечь
+                    </h1>
+
+                    <!-- Даты публикации, верификации и время -->
+                    <div class="flex flex-wrap items-center gap-y-2 gap-x-5 text-xs sm:text-sm text-brand-muted dark:text-slate-400">
+                        <div class="flex items-center gap-2">
+                            <div class="w-7 h-7 rounded-full bg-gradient-to-br from-brand-indigo to-brand-coral text-white font-bold text-[11px] flex items-center justify-center">RK</div>
+                            <span class="font-semibold text-brand-dark dark:text-slate-200">Редакция RocketKid</span>
+                        </div>
+                        <span>Опубликовано: 18 нояб. 2026</span>
+                        <span>•</span>
+                        <span class="text-brand-mint font-semibold">Верифицировано: 2 дек. 2026</span>
+                    </div>
+
+                    <!-- Вводный лид -->
+                    <div class="p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900/90 border-l-4 border-brand-indigo shadow-soft text-base sm:text-[17px] text-brand-dark/90 dark:text-slate-200 leading-relaxed">
+                        Современные дети проводят за экранами по 3–4 часа в день. Главная задача родителей — не запрещать гаджеты, а <strong class="text-brand-indigo dark:text-indigo-400 font-bold">превратить ребёнка из пассивного зрителя в создателя</strong> собственных игр, 3D-миров и программ. Внутри статьи вас ждут 6 интерактивных тренажёров!
+                    </div>
+
+                    <!-- Ключевые выводы (Key Takeaways) -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                        <div class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+                            <div class="text-xs font-extrabold text-brand-indigo dark:text-indigo-400">6–8 лет</div>
+                            <div class="text-xs text-brand-muted dark:text-slate-400 mt-0.5">Старт через визуальные блоки Scratch без сложного кода</div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+                            <div class="text-xs font-extrabold text-brand-coral">9–11 лет</div>
+                            <div class="text-xs text-brand-muted dark:text-slate-400 mt-0.5">3D-геймдев в Roblox (Lua) и алгоритмы в Minecraft</div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+                            <div class="text-xs font-extrabold text-brand-mint">12–16 лет</div>
+                            <div class="text-xs text-brand-muted dark:text-slate-400 mt-0.5">Python, нейросети, Unity 3D и веб-разработка</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Правая колонка: Кастомная SVG-иллюстрация космического кодинга -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-3xl bg-gradient-to-br from-[#EEF2FF] via-white to-[#FFF1EC] dark:from-[#171C3A] dark:via-[#111827] dark:to-[#241729] p-6 sm:p-8 border border-indigo-100/80 dark:border-indigo-500/20 shadow-soft overflow-hidden">
+                        <div class="absolute -top-12 -right-12 w-40 h-40 rounded-full bg-brand-indigo/15 blur-xl"></div>
+                        <div class="absolute -bottom-10 -left-10 w-36 h-36 rounded-full bg-brand-coral/20 blur-xl"></div>
+
+                        <svg viewBox="0 0 420 340" class="w-full h-auto relative z-10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <g opacity="0.35" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4 4">
+                                <line x1="20" y1="60" x2="400" y2="60"/>
+                                <line x1="20" y1="140" x2="400" y2="140"/>
+                                <line x1="20" y1="220" x2="400" y2="220"/>
+                                <line x1="90" y1="20" x2="90" y2="310"/>
+                                <line x1="210" y1="20" x2="210" y2="310"/>
+                                <line x1="330" y1="20" x2="330" y2="310"/>
+                            </g>
+
+                            <!-- Плавающие блоки кода -->
+                            <g class="animate-float">
+                                <rect x="24" y="34" width="136" height="68" rx="14" fill="#1E293B" filter="drop-shadow(0 8px 16px rgba(79,70,229,0.25))"/>
+                                <rect x="36" y="46" width="84" height="16" rx="6" fill="#F59E0B"/>
+                                <circle cx="45" cy="54" r="3" fill="#FFF"/>
+                                <rect x="36" y="68" width="108" height="18" rx="6" fill="#4F46E5"/>
+                                <rect x="44" y="74" width="56" height="6" rx="3" fill="#FFFFFF" opacity="0.85"/>
+                            </g>
+
+                            <!-- Ракета -->
+                            <g class="animate-float-delayed" transform="translate(310, 26)">
+                                <rect x="0" y="0" width="82" height="82" rx="22" fill="#4F46E5"/>
+                                <path d="M41 18C41 18 54 27 54 44C54 51 50 56 50 56H32C32 56 28 51 28 44C28 27 41 18 41 18Z" fill="#FFFFFF"/>
+                                <circle cx="41" cy="39" r="5" fill="#FF6B35"/>
+                                <path d="M28 47L21 54V58L29 54" fill="#FF6B35"/>
+                                <path d="M54 47L61 54V58L53 54" fill="#FF6B35"/>
+                                <path d="M36 58L41 67L46 58H36Z" fill="#FBBF24"/>
+                            </g>
+
+                            <!-- Персонаж-разработчик -->
+                            <path d="M135 280C135 232 168 205 210 205C252 205 285 232 285 280H135Z" fill="#4F46E5"/>
+                            <circle cx="210" cy="152" r="40" fill="#FDBA8C"/>
+                            <path d="M170 148C170 118 190 102 216 104C240 106 254 122 252 146C245 132 232 128 214 128C194 128 180 135 170 148Z" fill="#0F172A"/>
+                            <rect x="163" y="138" width="12" height="28" rx="6" fill="#FF6B35"/>
+                            <rect x="245" y="138" width="12" height="28" rx="6" fill="#FF6B35"/>
+                            <path d="M169 140C169 112 251 112 251 140" stroke="#0F172A" stroke-width="5" stroke-linecap="round"/>
+                            <circle cx="197" cy="152" r="4" fill="#0F172A"/>
+                            <circle cx="223" cy="152" r="4" fill="#0F172A"/>
+                            <path d="M201 167C206 173 214 173 219 167" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/>
+
+                            <!-- Ноутбук -->
+                            <rect x="122" y="218" width="176" height="102" rx="14" fill="#0F172A"/>
+                            <rect x="130" y="226" width="160" height="86" rx="8" fill="#1E293B"/>
+                            <rect x="142" y="238" width="44" height="7" rx="3.5" fill="#10B981"/>
+                            <rect x="192" y="238" width="64" height="7" rx="3.5" fill="#FF6B35"/>
+                            <rect x="154" y="253" width="82" height="7" rx="3.5" fill="#818CF8"/>
+                            <rect x="154" y="268" width="52" height="7" rx="3.5" fill="#FBBF24"/>
+                            <rect x="212" y="268" width="48" height="7" rx="3.5" fill="#38BDF8"/>
+                            <rect x="142" y="283" width="68" height="7" rx="3.5" fill="#10B981"/>
+                            <rect x="104" y="316" width="212" height="10" rx="5" fill="#CBD5E1"/>
+
+                            <!-- Бейдж -->
+                            <g transform="translate(278, 172)">
+                                <rect x="0" y="0" width="118" height="44" rx="14" fill="#10B981"/>
+                                <circle cx="22" cy="22" r="10" fill="#FFFFFF"/>
+                                <path d="M18 22L21 25L27 19" stroke="#10B981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <text x="38" y="20" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="11">Level Up!</text>
+                                <text x="38" y="33" fill="#ECFDF5" font-family="Inter, sans-serif" font-weight="600" font-size="9">+100 к логике</text>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== 3. ДВУХКОЛОНОЧНЫЙ МАКЕТ (СТАТЬЯ + ЛИПКИЙ САЙДБАР) ==================== -->
+            <div class="flex flex-col lg:flex-row gap-10 lg:gap-12 items-start">
+                
+                <!-- ОСНОВНАЯ КОЛОНКА СТАТЬИ -->
+                <article class="w-full lg:w-[68%] space-y-16">
+                    
+                    <!-- РАЗДЕЛ 1: Что такое программирование простыми словами + График 2015–2026 -->
+                    <section id="why-code" class="scroll-mt-28 space-y-6 reveal-on-scroll">
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-dark dark:text-white tracking-tight">
+                            1. Что такое программирование простыми словами и зачем оно нужно
+                        </h2>
+                        <p class="text-base sm:text-[17px] text-brand-dark/85 dark:text-slate-300 leading-relaxed">
+                            Программирование — это не скучное заучивание непонятных символов. По сути, это умение объяснить компьютеру, что нужно сделать, разбив большую задачу на понятные шаги. Как рецепт любимого пирога или инструкция LEGO: если перепутать порядок команд, результат не сработает.
+                        </p>
+
+                        <!-- Переключаемый график трендов IT-рынка (2015–2026) -->
+                        <div class="rounded-3xl bg-white dark:bg-slate-900 p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-soft space-y-5">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                <div>
+                                    <span class="inline-block px-3 py-1 rounded-full bg-brand-indigoLight dark:bg-indigo-950 text-brand-indigo dark:text-indigo-300 text-xs font-bold uppercase tracking-wider mb-1.5">Аналитика 2015–2026</span>
+                                    <h3 class="text-lg sm:text-xl font-extrabold text-brand-dark dark:text-white">Рост спроса на цифровые навыки и ICT-специалистов</h3>
+                                </div>
+                                <div class="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-800 self-start">
+                                    <button onclick="switchChartMode('ict')" id="chartBtnIct" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-brand-indigo text-white shadow-sm transition-all cursor-pointer">
+                                        ICT-кадры (2015–2026)
+                                    </button>
+                                    <button onclick="switchChartMode('literacy')" id="chartBtnLiteracy" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-brand-muted dark:text-slate-300 hover:text-brand-dark transition-all cursor-pointer">
+                                        Цифровая грамотность
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div id="chartContainer" class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-1">
+                                <!-- Заполняется JS -->
+                            </div>
+                            <p id="chartCaption" class="text-xs text-brand-muted dark:text-slate-400">
+                                С 2015 по 2026 год число специалистов в сфере ИКТ и автоматизации выросло почти в 1.8 раза, а знание алгоритмов стало базовой грамотностью.
+                            </p>
+                        </div>
+
+                        <!-- 5 навыков -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800">
+                                <div class="text-2xl mb-2.5">🧠</div>
+                                <h4 class="font-bold text-base text-brand-dark dark:text-white mb-1">Системная логика</h4>
+                                <p class="text-sm text-brand-muted dark:text-slate-400">Умение делить сложную задачу на простые шаги и строить алгоритмы.</p>
+                            </div>
+                            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800">
+                                <div class="text-2xl mb-2.5">🎨</div>
+                                <h4 class="font-bold text-base text-brand-dark dark:text-white mb-1">Креативность</h4>
+                                <p class="text-sm text-brand-muted dark:text-slate-400">Создание собственных игр, персонажей и сюжетов вместо пассивного скроллинга.</p>
+                            </div>
+                            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800">
+                                <div class="text-2xl mb-2.5">🛡️</div>
+                                <h4 class="font-bold text-base text-brand-dark dark:text-white mb-1">Спокойствие к ошибкам</h4>
+                                <p class="text-sm text-brand-muted dark:text-slate-400">Баг в программе воспринимается не как провал, а как головоломка.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- РАЗДЕЛ 2: Когда начинать и чек-лист готовности (6 пунктов) -->
+                    <section id="readiness-check" class="scroll-mt-28 space-y-6 reveal-on-scroll">
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-dark dark:text-white tracking-tight">
+                            2. Когда начинать и чек-лист готовности ребёнка
+                        </h2>
+                        <p class="text-base sm:text-[17px] text-brand-dark/85 dark:text-slate-300 leading-relaxed">
+                            Оптимальный возраст для старта — <strong>6–7 лет</strong>, но главное ориентироваться на привычки и интересы ребёнка. Отметьте подходящие пункты ниже:
+                        </p>
+
+                        <div class="rounded-3xl bg-white dark:bg-slate-900 p-6 sm:p-8 border border-indigo-100 dark:border-slate-800 shadow-soft">
+                            <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
+                                <span class="px-3 py-1 rounded-full bg-brand-indigo text-white text-xs font-bold uppercase tracking-wider">Чек-лист готовности • +15 XP за пункт</span>
+                                <span id="checkCounter" class="text-sm font-bold text-brand-indigo dark:text-indigo-400">Выбрано: 0 из 6</span>
+                            </div>
+
+                            <div class="space-y-2.5" id="readinessChecklist">
+                                <label class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 hover:border-brand-indigo cursor-pointer transition-all select-none">
+                                    <input type="checkbox" data-xp-id="cb1" class="readiness-cb mt-1 w-5 h-5 rounded accent-[#4F46E5]">
+                                    <span class="text-sm sm:text-base text-brand-dark dark:text-slate-200 font-medium">1. Любит собирать конструкторы (LEGO, пазлы) или придумывать свои правила в играх</span>
+                                </label>
+                                <label class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 hover:border-brand-indigo cursor-pointer transition-all select-none">
+                                    <input type="checkbox" data-xp-id="cb2" class="readiness-cb mt-1 w-5 h-5 rounded accent-[#4F46E5]">
+                                    <span class="text-sm sm:text-base text-brand-dark dark:text-slate-200 font-medium">2. Умеет пользоваться компьютерной мышью или тачпадом ноутбука</span>
+                                </label>
+                                <label class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 hover:border-brand-indigo cursor-pointer transition-all select-none">
+                                    <input type="checkbox" data-xp-id="cb3" class="readiness-cb mt-1 w-5 h-5 rounded accent-[#4F46E5]">
+                                    <span class="text-sm sm:text-base text-brand-dark dark:text-slate-200 font-medium">3. Часто спрашивает «А как это устроено внутри?» или «Как сделали эту игру?»</span>
+                                </label>
+                                <label class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 hover:border-brand-indigo cursor-pointer transition-all select-none">
+                                    <input type="checkbox" data-xp-id="cb4" class="readiness-cb mt-1 w-5 h-5 rounded accent-[#4F46E5]">
+                                    <span class="text-sm sm:text-base text-brand-dark dark:text-slate-200 font-medium">4. Уверенно читает короткие слова и знает счёт хотя бы до 20</span>
+                                </label>
+                                <label class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 hover:border-brand-indigo cursor-pointer transition-all select-none">
+                                    <input type="checkbox" data-xp-id="cb5" class="readiness-cb mt-1 w-5 h-5 rounded accent-[#4F46E5]">
+                                    <span class="text-sm sm:text-base text-brand-dark dark:text-slate-200 font-medium">5. Может удерживать внимание на интересной задаче 25–30 минут</span>
+                                </label>
+                                <label class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 hover:border-brand-indigo cursor-pointer transition-all select-none">
+                                    <input type="checkbox" data-xp-id="cb6" class="readiness-cb mt-1 w-5 h-5 rounded accent-[#4F46E5]">
+                                    <span class="text-sm sm:text-base text-brand-dark dark:text-slate-200 font-medium">6. Увлекается Minecraft, Roblox, мультфильмами или мобильными аркадами</span>
+                                </label>
+                            </div>
+
+                            <!-- Результат чек-листа -->
+                            <div id="readinessResult" class="mt-6 p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/90 border-2 border-brand-indigo/20 transition-all">
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                    <div>
+                                        <div id="resultBadge" class="inline-block px-3 py-1 rounded-full bg-slate-200 dark:bg-slate-700 text-brand-muted dark:text-slate-300 text-xs font-bold mb-2">
+                                            Отметьте пункты выше
+                                        </div>
+                                        <h4 id="resultTitle" class="font-bold text-base sm:text-lg text-brand-dark dark:text-white">
+                                            Получите персональную рекомендацию старта
+                                        </h4>
+                                        <p id="resultDesc" class="text-sm text-brand-muted dark:text-slate-400 mt-1">
+                                            Подскажем оптимальный формат: игровой тренажёр с наставником или проектный курс.
+                                        </p>
+                                    </div>
+                                    <a href="#wizard-section" class="shrink-0 px-5 py-3 rounded-xl bg-brand-indigo hover:bg-brand-indigoDark text-white font-bold text-sm transition-colors text-center">
+                                        Подобрать маршрут ↓
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ==================== РАЗДЕЛ 3: SCRATCH-ПЕСОЧНИЦА + X-RAY КОД + LEVEL EDITOR ==================== -->
+                    <section id="sandbox-section" class="scroll-mt-28 space-y-6 reveal-on-scroll">
+                        <div class="rounded-[32px] bg-gradient-to-br from-[#0F172A] via-[#1E1B4B] to-[#312E81] p-6 sm:p-8 lg:p-9 text-white shadow-2xl border border-indigo-400/25 relative overflow-hidden">
+                            <div class="relative z-10 space-y-6">
+                                <!-- Шапка песочницы и переключатель 4 уровней + Level Editor -->
+                                <div class="flex flex-col gap-4 border-b border-white/10 pb-5">
+                                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                                        <div>
+                                            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-extrabold uppercase tracking-wider mb-2">
+                                                🚀 Scratch-песочница + X-Ray транслятор • +50 / +100 XP
+                                            </span>
+                                            <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
+                                                Управляйте ракетой и смотрите X-Ray код в реальном времени
+                                            </h2>
+                                        </div>
+                                    </div>
+
+                                    <!-- Вкладки уровней + Свой уровень -->
+                                    <div class="flex flex-wrap gap-2 bg-white/10 p-1.5 rounded-2xl">
+                                        <button onclick="loadSandboxLevel(0)" id="lvlBtn0" class="sb-lvl-btn px-3 py-2 rounded-xl text-xs font-bold bg-brand-coral text-white shadow-sm transition-all cursor-pointer">
+                                            Уровень 1
+                                        </button>
+                                        <button onclick="loadSandboxLevel(1)" id="lvlBtn1" class="sb-lvl-btn px-3 py-2 rounded-xl text-xs font-bold text-indigo-200 hover:text-white transition-all cursor-pointer">
+                                            Уровень 2
+                                        </button>
+                                        <button onclick="loadSandboxLevel(2)" id="lvlBtn2" class="sb-lvl-btn px-3 py-2 rounded-xl text-xs font-bold text-indigo-200 hover:text-white transition-all cursor-pointer">
+                                            Уровень 3
+                                        </button>
+                                        <button onclick="loadSandboxLevel(3)" id="lvlBtn3" class="sb-lvl-btn px-3 py-2 rounded-xl text-xs font-bold text-indigo-200 hover:text-white transition-all cursor-pointer">
+                                            👑 Уровень 4 (Босс)
+                                        </button>
+                                        <button onclick="enableLevelEditor()" id="lvlBtnEditor" class="sb-lvl-btn px-3 py-2 rounded-xl text-xs font-bold text-emerald-300 hover:text-white transition-all cursor-pointer ml-auto">
+                                            🛠️ Свой уровень (Editor)
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Подсказка режима редактора (скрыта в обычных уровнях) -->
+                                <div id="editorToolbar" class="hidden rounded-2xl bg-emerald-500/15 border border-emerald-400/40 p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+                                    <span class="font-bold text-emerald-200">🛠️ Режим конструктора: кликайте по клеткам сетки, чтобы менять объект (Пусто → ☄️ Астероид → ⭐ Звезда → 🌀 Портал).</span>
+                                    <button onclick="finishEditingLevel()" class="px-3.5 py-1.5 rounded-xl bg-emerald-500 text-slate-950 font-extrabold cursor-pointer">
+                                        Готово, играть!
+                                    </button>
+                                </div>
+
+                                <!-- Основная сетка: Игровое поле 6x5 + Панель X-Ray Кода -->
+                                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                                    
+                                    <!-- Сетка 6x5 -->
+                                    <div class="lg:col-span-6 flex flex-col justify-between bg-slate-900/85 rounded-2xl p-4 sm:p-5 border border-white/10">
+                                        <div class="flex items-center justify-between text-xs text-indigo-200 mb-3">
+                                            <span id="sbLevelTitle" class="font-bold text-white">Уровень 1: Первый полёт</span>
+                                            <span id="sbStarsCounter" class="font-mono font-bold text-amber-300">Звёзды: 0/1 • Портал 🌀</span>
+                                        </div>
+
+                                        <div id="sandboxGrid" class="grid grid-cols-6 gap-1.5 sm:gap-2 aspect-[6/5] w-full max-w-[370px] mx-auto my-auto">
+                                            <!-- Клетки 6x5 -->
+                                        </div>
+
+                                        <div class="mt-4 pt-3 border-t border-white/10 text-xs text-indigo-200">
+                                            <span id="sbHintText">💡 Соберите все звёзды ⭐ и долетите до портала 🌀!</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- X-Ray Панель: Блоки ↔ Python / JavaScript -->
+                                    <div class="lg:col-span-6 flex flex-col justify-between bg-slate-950/90 rounded-2xl p-4 sm:p-5 border border-indigo-400/25">
+                                        <div>
+                                            <div class="flex items-center justify-between gap-2 mb-3">
+                                                <span class="text-xs font-extrabold uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
+                                                    <span>🔬 X-Ray: Блоки ↔ Настоящий код</span>
+                                                </span>
+                                                <div class="flex gap-1 bg-white/10 p-1 rounded-xl">
+                                                    <button onclick="switchXrayLang('python')" id="xrayBtnPython" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-brand-indigo text-white cursor-pointer">
+                                                        Python
+                                                    </button>
+                                                    <button onclick="switchXrayLang('js')" id="xrayBtnJs" class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-indigo-200 hover:text-white cursor-pointer">
+                                                        JavaScript
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <p class="text-[11px] text-slate-400 mb-3">
+                                                Ребёнок собирает цветные блоки, а внутри работает настоящий код. При запуске активная строка подсвечивается!
+                                            </p>
+                                        </div>
+
+                                        <!-- Живой листинг кода -->
+                                        <div id="xrayCodeBox" class="flex-1 rounded-xl bg-[#090D1A] border border-slate-800 p-3.5 font-mono text-xs overflow-x-auto space-y-1 min-h-[185px]">
+                                            <!-- Строки кода генерируются JS -->
+                                        </div>
+
+                                        <div class="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-400">
+                                            <span>Синхронизация: 100% в реальном времени</span>
+                                            <span id="xrayLangTag" class="text-brand-mint font-mono">rocket_mission.py</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Нижняя панель сборки блоков -->
+                                <div class="rounded-2xl bg-white/5 border border-white/10 p-4 sm:p-5 space-y-4">
+                                    <div>
+                                        <div class="text-xs font-bold uppercase tracking-wider text-indigo-200 mb-2">
+                                            1. Добавьте команды в алгоритм:
+                                        </div>
+                                        <div class="flex flex-wrap gap-2">
+                                            <button onclick="addCommand('forward')" class="scratch-block px-3 py-2 rounded-xl bg-blue-500 text-white font-bold text-xs cursor-pointer">
+                                                ▲ Вперёд
+                                            </button>
+                                            <button onclick="addCommand('right')" class="scratch-block px-3 py-2 rounded-xl bg-amber-500 text-white font-bold text-xs cursor-pointer">
+                                                ↻ Повернуть вправо
+                                            </button>
+                                            <button onclick="addCommand('left')" class="scratch-block px-3 py-2 rounded-xl bg-purple-500 text-white font-bold text-xs cursor-pointer">
+                                                ↺ Повернуть влево
+                                            </button>
+                                            <button onclick="addCommand('jump')" class="scratch-block px-3 py-2 rounded-xl bg-emerald-500 text-white font-bold text-xs cursor-pointer">
+                                                ⚡ Прыжок через клетку
+                                            </button>
+                                            <button onclick="addCommand('repeat3')" class="scratch-block px-3 py-2 rounded-xl bg-pink-500 text-white font-bold text-xs cursor-pointer">
+                                                🔁 Повторить 3×
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-indigo-200 mb-2">
+                                            <span>2. Программа ракеты (<span id="scriptCount">0</span>/14 блоков):</span>
+                                            <button onclick="clearScript()" class="text-rose-300 hover:text-rose-200 underline cursor-pointer">Очистить всё</button>
+                                        </div>
+                                        <div id="scriptWorkspace" class="flex flex-wrap gap-2 min-h-[54px] rounded-xl bg-slate-950/60 border border-dashed border-indigo-400/30 p-3">
+                                            <!-- Блоки -->
+                                        </div>
+                                    </div>
+
+                                    <div class="flex flex-wrap items-center gap-3">
+                                        <button onclick="runSandboxScript()" class="flex-1 min-w-[180px] py-3 px-5 rounded-xl bg-brand-mint hover:bg-emerald-400 text-slate-950 font-extrabold text-sm shadow-lg transition-all cursor-pointer">
+                                            ▶ Запустить код
+                                        </button>
+                                        <button onclick="resetSandboxPosition()" class="py-3 px-4 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm transition-colors cursor-pointer">
+                                            ↺ Вернуть на старт
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Баннер победы -->
+                                <div id="sandboxWinBanner" class="hidden rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 p-4 sm:p-5 text-slate-950 flex flex-col sm:flex-row items-center justify-between gap-4 animate-pop">
+                                    <div class="flex items-center gap-3">
+                                        <span class="text-3xl">🎉</span>
+                                        <div>
+                                            <h4 class="font-extrabold text-base sm:text-lg">Миссия выполнена! +100 XP</h4>
+                                            <p class="text-xs sm:text-sm font-semibold text-slate-900/85">
+                                                Звёзды собраны, портал активирован! Вы только что написали рабочий алгоритм.
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <button id="sbNextLevelBtn" class="shrink-0 px-5 py-2.5 rounded-xl bg-slate-950 text-white font-bold text-xs sm:text-sm hover:bg-slate-800 transition-colors cursor-pointer">
+                                        Следующий уровень →
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- РАЗДЕЛ 4: Выбор языков и сред -->
+                    <section id="tools-section" class="scroll-mt-28 space-y-6 reveal-on-scroll">
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-dark dark:text-white tracking-tight">
+                            4. Выбор языков и сред для старта
+                        </h2>
+                        <p class="text-base sm:text-[17px] text-brand-dark/85 dark:text-slate-300 leading-relaxed">
+                            Сравните 4 популярные среды обучения по возрасту, плюсам и первому проекту, который создаст ребёнок:
+                        </p>
+
+                        <div class="flex flex-wrap gap-2 p-2 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                            <button onclick="switchToolTab('scratch')" id="tab-scratch" class="tool-tab flex-1 min-w-[125px] py-3 px-4 rounded-xl font-bold text-sm transition-all bg-brand-indigo text-white shadow-sm cursor-pointer">
+                                🐱 Scratch
+                            </button>
+                            <button onclick="switchToolTab('roblox')" id="tab-roblox" class="tool-tab flex-1 min-w-[125px] py-3 px-4 rounded-xl font-bold text-sm transition-all text-brand-dark dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+                                🎮 Roblox Studio
+                            </button>
+                            <button onclick="switchToolTab('minecraft')" id="tab-minecraft" class="tool-tab flex-1 min-w-[125px] py-3 px-4 rounded-xl font-bold text-sm transition-all text-brand-dark dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+                                ⛏️ Minecraft Edu
+                            </button>
+                            <button onclick="switchToolTab('python')" id="tab-python" class="tool-tab flex-1 min-w-[125px] py-3 px-4 rounded-xl font-bold text-sm transition-all text-brand-dark dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+                                🐍 Python
+                            </button>
+                        </div>
+
+                        <div id="toolContentCard" class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 sm:p-8 shadow-soft">
+                            <!-- Заполняется JS -->
+                        </div>
+                    </section>
+
+                    <!-- ==================== РАЗДЕЛ 5: ЛАБОРАТОРИЯ ОТЛАДКИ «ПОЧИНИ БАГ!» (DEBUG LAB) ==================== -->
+                    <section id="debug-section" class="scroll-mt-28 space-y-6 reveal-on-scroll">
+                        <div class="rounded-[32px] bg-white dark:bg-slate-900 border-2 border-amber-300/60 dark:border-amber-500/30 p-6 sm:p-8 shadow-soft space-y-6">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                <div>
+                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300 font-extrabold text-xs uppercase tracking-wider mb-1.5">
+                                        🐞 Лаборатория отладки • +45 XP за каждый баг
+                                    </span>
+                                    <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-dark dark:text-white">
+                                        Почини баг! (Debug Lab)
+                                    </h2>
+                                </div>
+                                <div class="flex gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl self-start">
+                                    <button onclick="loadDebugLevel(0)" id="dbgTab0" class="dbg-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-indigo text-white cursor-pointer">Баг #1</button>
+                                    <button onclick="loadDebugLevel(1)" id="dbgTab1" class="dbg-tab px-3 py-1.5 rounded-lg text-xs font-bold text-brand-muted dark:text-slate-300 cursor-pointer">Баг #2</button>
+                                    <button onclick="loadDebugLevel(2)" id="dbgTab2" class="dbg-tab px-3 py-1.5 rounded-lg text-xs font-bold text-brand-muted dark:text-slate-300 cursor-pointer">Баг #3</button>
+                                </div>
+                            </div>
+
+                            <p id="dbgTaskDesc" class="text-sm sm:text-base text-brand-dark/85 dark:text-slate-300">
+                                Нажмите на строку кода с ошибкой, чтобы исправить поведение персонажа в симуляторе:
+                            </p>
+
+                            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                                <!-- Интерактивный код со строками -->
+                                <div class="lg:col-span-7 rounded-2xl bg-[#0F172A] text-slate-100 p-4 sm:p-5 font-mono text-xs sm:text-sm space-y-1.5 border border-slate-800" id="dbgCodeLines">
+                                    <!-- Строки кода -->
+                                </div>
+
+                                <!-- Живая SVG-симуляция До / После починки -->
+                                <div class="lg:col-span-5 rounded-2xl bg-slate-900 border border-slate-800 p-4 text-white flex flex-col items-center justify-between min-h-[210px]">
+                                    <div class="w-full flex items-center justify-between text-xs mb-2">
+                                        <span class="text-slate-400">Живой предпросмотр:</span>
+                                        <span id="dbgStatusBadge" class="px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 font-bold">● Есть баг</span>
+                                    </div>
+                                    <div id="dbgCanvasStage" class="w-full flex-1 flex items-center justify-center my-2">
+                                        <!-- SVG симуляция -->
+                                    </div>
+                                    <p id="dbgExplanation" class="text-xs text-center text-slate-300 mt-1">
+                                        Кликните по ошибочной строке слева!
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ==================== РАЗДЕЛ 6: КОНСТРУКТОР МАРШРУТА ОБУЧЕНИЯ (WIZARD 20 СЕКУНД) ==================== -->
+                    <section id="wizard-section" class="scroll-mt-28 space-y-6 reveal-on-scroll">
+                        <div class="rounded-[32px] bg-white dark:bg-slate-900 border-2 border-brand-indigo/25 p-6 sm:p-9 shadow-soft">
+                            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                                <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-brand-indigoLight dark:bg-indigo-950 text-brand-indigo dark:text-indigo-300 font-extrabold text-xs uppercase tracking-wider">
+                                    🧭 Конструктор маршрута за 20 секунд • +40 XP
+                                </span>
+                                <span id="wizardStepIndicator" class="text-xs font-bold text-brand-muted dark:text-slate-400">Шаг 1 из 3</span>
+                            </div>
+
+                            <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-dark dark:text-white mb-2">
+                                Подберите персональную программу для ребёнка
+                            </h2>
+                            <p class="text-sm sm:text-base text-brand-muted dark:text-slate-400 mb-5">
+                                Ответьте на 3 вопроса — мы подберём курс, покажем 3 стартовых проекта и автоматически заполним заявку на пробный урок.
+                            </p>
+
+                            <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 mb-7 overflow-hidden">
+                                <div id="wizardProgress" class="h-full w-1/3 bg-brand-indigo rounded-full transition-all duration-300"></div>
+                            </div>
+
+                            <!-- Шаг 1 -->
+                            <div id="wizardStep1" class="wizard-step space-y-4">
+                                <h3 class="text-lg font-bold text-brand-dark dark:text-white">1. Возраст ребёнка:</h3>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                                    <button onclick="selectWizardAge('6-8')" class="p-5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-brand-indigo hover:bg-indigo-50/40 dark:hover:bg-indigo-950/40 text-left transition-all cursor-pointer">
+                                        <div class="text-2xl mb-1.5">🧸</div>
+                                        <div class="font-extrabold text-lg text-brand-dark dark:text-white">6–8 лет</div>
+                                        <div class="text-xs text-brand-muted dark:text-slate-400 mt-1">Младшая школа, визуальные блоки</div>
+                                    </button>
+                                    <button onclick="selectWizardAge('9-11')" class="p-5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-brand-indigo hover:bg-indigo-50/40 dark:hover:bg-indigo-950/40 text-left transition-all cursor-pointer">
+                                        <div class="text-2xl mb-1.5">🎮</div>
+                                        <div class="font-extrabold text-lg text-brand-dark dark:text-white">9–11 лет</div>
+                                        <div class="text-xs text-brand-muted dark:text-slate-400 mt-1">3D-игры, логика и первые скрипты</div>
+                                    </button>
+                                    <button onclick="selectWizardAge('12-16')" class="p-5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-brand-indigo hover:bg-indigo-50/40 dark:hover:bg-indigo-950/40 text-left transition-all cursor-pointer">
+                                        <div class="text-2xl mb-1.5">💻</div>
+                                        <div class="font-extrabold text-lg text-brand-dark dark:text-white">12–16 лет</div>
+                                        <div class="text-xs text-brand-muted dark:text-slate-400 mt-1">Настоящие языки кода и портфолио</div>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Шаг 2 -->
+                            <div id="wizardStep2" class="wizard-step hidden space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <h3 class="text-lg font-bold text-brand-dark dark:text-white">2. Главный интерес ребёнка:</h3>
+                                    <button onclick="goToWizardStep(1)" class="text-xs font-bold text-brand-indigo dark:text-indigo-400 hover:underline cursor-pointer">← Назад</button>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                                    <button onclick="selectWizardHobby('games')" class="p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-brand-indigo text-left flex items-center gap-3.5 transition-all cursor-pointer">
+                                        <span class="text-2xl">🕹️</span>
+                                        <div>
+                                            <div class="font-bold text-base text-brand-dark dark:text-white">Игры и 3D-миры</div>
+                                            <div class="text-xs text-brand-muted dark:text-slate-400">Roblox, Minecraft, Unity, аркады</div>
+                                        </div>
+                                    </button>
+                                    <button onclick="selectWizardHobby('animation')" class="p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-brand-indigo text-left flex items-center gap-3.5 transition-all cursor-pointer">
+                                        <span class="text-2xl">🎨</span>
+                                        <div>
+                                            <div class="font-bold text-base text-brand-dark dark:text-white">Анимация и дизайн</div>
+                                            <div class="text-xs text-brand-muted dark:text-slate-400">Мультфильмы, персонажи, графика</div>
+                                        </div>
+                                    </button>
+                                    <button onclick="selectWizardHobby('web')" class="p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-brand-indigo text-left flex items-center gap-3.5 transition-all cursor-pointer">
+                                        <span class="text-2xl">🌐</span>
+                                        <div>
+                                            <div class="font-bold text-base text-brand-dark dark:text-white">Сайты и веб-приложения</div>
+                                            <div class="text-xs text-brand-muted dark:text-slate-400">HTML, CSS, JavaScript, интерфейсы</div>
+                                        </div>
+                                    </button>
+                                    <button onclick="selectWizardHobby('math')" class="p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-brand-indigo text-left flex items-center gap-3.5 transition-all cursor-pointer">
+                                        <span class="text-2xl">🧩</span>
+                                        <div>
+                                            <div class="font-bold text-base text-brand-dark dark:text-white">Математика, боты и AI</div>
+                                            <div class="text-xs text-brand-muted dark:text-slate-400">Python, логические задачи, нейросети</div>
+                                        </div>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Шаг 3 -->
+                            <div id="wizardStep3" class="wizard-step hidden space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <h3 class="text-lg font-bold text-brand-dark dark:text-white">3. Текущий опыт:</h3>
+                                    <button onclick="goToWizardStep(2)" class="text-xs font-bold text-brand-indigo dark:text-indigo-400 hover:underline cursor-pointer">← Назад</button>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                                    <button onclick="finishWizard('zero')" class="p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-brand-indigo text-left transition-all cursor-pointer">
+                                        <div class="font-bold text-base text-brand-dark dark:text-white mb-1">С полного нуля</div>
+                                        <div class="text-xs text-brand-muted dark:text-slate-400">Никогда раньше не программировал</div>
+                                    </button>
+                                    <button onclick="finishWizard('basic')" class="p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-brand-indigo text-left transition-all cursor-pointer">
+                                        <div class="font-bold text-base text-brand-dark dark:text-white mb-1">Базовый опыт</div>
+                                        <div class="text-xs text-brand-muted dark:text-slate-400">Пробовал Scratch или школьные уроки</div>
+                                    </button>
+                                    <button onclick="finishWizard('pro')" class="p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-brand-indigo text-left transition-all cursor-pointer">
+                                        <div class="font-bold text-base text-brand-dark dark:text-white mb-1">Уверенный пользователь</div>
+                                        <div class="text-xs text-brand-muted dark:text-slate-400">Хочет писать код и делать сложные проекты</div>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Результат Визарда -->
+                            <div id="wizardResult" class="hidden space-y-5 animate-pop">
+                                <div class="rounded-2xl bg-gradient-to-br from-indigo-50 via-white to-emerald-50 dark:from-indigo-950/70 dark:via-slate-900 dark:to-emerald-950/40 border-2 border-brand-indigo/30 p-6">
+                                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                        <span class="px-3 py-1 rounded-full bg-brand-mint text-white text-xs font-extrabold uppercase">Ваш маршрут готов! (+40 XP)</span>
+                                        <button onclick="goToWizardStep(1)" class="text-xs font-bold text-brand-muted dark:text-slate-400 hover:text-brand-indigo underline cursor-pointer">Изменить ответы</button>
+                                    </div>
+                                    <h3 id="wizCourseTitle" class="text-xl sm:text-2xl font-extrabold text-brand-dark dark:text-white mb-2"></h3>
+                                    <p id="wizCourseDesc" class="text-sm sm:text-base text-brand-muted dark:text-slate-300 mb-5"></p>
+
+                                    <div class="mb-5">
+                                        <div class="text-xs font-extrabold uppercase tracking-wider text-brand-indigo dark:text-indigo-400 mb-2.5">
+                                            3 стартовых проекта в программе:
+                                        </div>
+                                        <div id="wizProjectsList" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+                                    </div>
+
+                                    <div class="flex flex-wrap gap-3">
+                                        <button id="wizApplySidebarBtn" class="px-6 py-3.5 rounded-2xl bg-brand-coral hover:bg-brand-coralDark text-white font-extrabold text-sm shadow-coral-glow transition-all cursor-pointer">
+                                            Подставить маршрут в форму записи →
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ==================== РАЗДЕЛ 7: ПРОГРЕСС РЕБЁНКА ЧЕРЕЗ 1 / 3 / 6 / 12 МЕСЯЦЕВ ==================== -->
+                    <section id="timeline-section" class="scroll-mt-28 space-y-6 reveal-on-scroll">
+                        <div>
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-brand-indigo dark:text-indigo-400">Прогноз развития</span>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-dark dark:text-white tracking-tight mt-1">
+                                7. Чего достигнет ребёнок через 1 / 3 / 6 / 12 месяцев
+                            </h2>
+                        </div>
+
+                        <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 sm:p-8 shadow-soft space-y-6">
+                            <!-- Переключатель сроков -->
+                            <div class="grid grid-cols-4 gap-2 p-1.5 rounded-2xl bg-slate-100 dark:bg-slate-800">
+                                <button onclick="switchMilestone('1m')" id="msBtn1m" class="ms-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-extrabold bg-brand-indigo text-white shadow-sm transition-all cursor-pointer">1 месяц</button>
+                                <button onclick="switchMilestone('3m')" id="msBtn3m" class="ms-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-extrabold text-brand-muted dark:text-slate-300 transition-all cursor-pointer">3 месяца</button>
+                                <button onclick="switchMilestone('6m')" id="msBtn6m" class="ms-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-extrabold text-brand-muted dark:text-slate-300 transition-all cursor-pointer">6 месяцев</button>
+                                <button onclick="switchMilestone('12m')" id="msBtn12m" class="ms-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-extrabold text-brand-muted dark:text-slate-300 transition-all cursor-pointer">12 месяцев</button>
+                            </div>
+
+                            <div id="milestoneContent" class="space-y-5">
+                                <!-- Заполняется JS -->
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ==================== РАЗДЕЛ 8: ПРОЕКТЫ УЧЕНИКОВ С ЖИВЫМИ ДЕМО ==================== -->
+                    <section id="projects-section" class="scroll-mt-28 space-y-6 reveal-on-scroll">
+                        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                            <div>
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-brand-mint">Портфолио студентов</span>
+                                <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-dark dark:text-white tracking-tight mt-1">
+                                    8. Проекты учеников с живыми демо
+                                </h2>
+                            </div>
+                            <!-- Фильтр проектов -->
+                            <div class="flex flex-wrap gap-1.5">
+                                <button onclick="filterProjects('all')" data-pfilter="all" class="proj-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-brand-dark dark:bg-brand-indigo text-white cursor-pointer">Все</button>
+                                <button onclick="filterProjects('scratch')" data-pfilter="scratch" class="proj-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-brand-dark dark:text-slate-200 cursor-pointer">Scratch</button>
+                                <button onclick="filterProjects('roblox')" data-pfilter="roblox" class="proj-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-brand-dark dark:text-slate-200 cursor-pointer">Roblox</button>
+                                <button onclick="filterProjects('python')" data-pfilter="python" class="proj-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-brand-dark dark:text-slate-200 cursor-pointer">Python</button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="projectsGrid">
+                            <!-- Проект 1 -->
+                            <div data-ptype="scratch" class="project-card rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 overflow-hidden flex flex-col justify-between group hover:shadow-soft transition-all">
+                                <div>
+                                    <div class="h-40 bg-gradient-to-br from-amber-400 to-orange-500 p-5 flex items-center justify-center relative">
+                                        <span class="text-5xl group-hover:scale-110 transition-transform">🐱🚀</span>
+                                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 text-amber-800 font-bold text-xs">Scratch • 8 лет</span>
+                                    </div>
+                                    <div class="p-5">
+                                        <h3 class="font-bold text-lg text-brand-dark dark:text-white mb-1">«Космический кот»</h3>
+                                        <p class="text-xs font-semibold text-brand-indigo dark:text-indigo-400 mb-2">Артём, 8 лет • 2 мес. обучения</p>
+                                        <p class="text-sm text-brand-muted dark:text-slate-400">Аркада со сбором звёзд, подсчётом очков и космическим бластером.</p>
+                                    </div>
+                                </div>
+                                <div class="px-5 pb-5">
+                                    <button onclick="openProjectModal(0)" class="w-full py-3 px-4 rounded-xl bg-brand-indigoLight dark:bg-indigo-950 hover:bg-brand-indigo hover:text-white text-brand-indigo dark:text-indigo-300 font-bold text-sm transition-all cursor-pointer">
+                                        ▶ Запустить и код
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Проект 2 -->
+                            <div data-ptype="roblox" class="project-card rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 overflow-hidden flex flex-col justify-between group hover:shadow-soft transition-all">
+                                <div>
+                                    <div class="h-40 bg-gradient-to-br from-emerald-500 to-teal-600 p-5 flex items-center justify-center relative">
+                                        <span class="text-5xl group-hover:scale-110 transition-transform">🌀🧱</span>
+                                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 text-emerald-800 font-bold text-xs">Roblox Lua • 11 лет</span>
+                                    </div>
+                                    <div class="p-5">
+                                        <h3 class="font-bold text-lg text-brand-dark dark:text-white mb-1">«Генератор 3D-порталов»</h3>
+                                        <p class="text-xs font-semibold text-brand-indigo dark:text-indigo-400 mb-2">София, 11 лет • 4 мес. обучения</p>
+                                        <p class="text-sm text-brand-muted dark:text-slate-400">Скрипт спавна энергетических платформ и телепортов на языке Lua.</p>
+                                    </div>
+                                </div>
+                                <div class="px-5 pb-5">
+                                    <button onclick="openProjectModal(1)" class="w-full py-3 px-4 rounded-xl bg-brand-indigoLight dark:bg-indigo-950 hover:bg-brand-indigo hover:text-white text-brand-indigo dark:text-indigo-300 font-bold text-sm transition-all cursor-pointer">
+                                        ▶ Запустить и код
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Проект 3 -->
+                            <div data-ptype="python" class="project-card rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 overflow-hidden flex flex-col justify-between group hover:shadow-soft transition-all">
+                                <div>
+                                    <div class="h-40 bg-gradient-to-br from-brand-indigo to-purple-600 p-5 flex items-center justify-center relative">
+                                        <span class="text-5xl group-hover:scale-110 transition-transform">🤖💬</span>
+                                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 text-brand-indigo font-bold text-xs">Python • 13 лет</span>
+                                    </div>
+                                    <div class="p-5">
+                                        <h3 class="font-bold text-lg text-brand-dark dark:text-white mb-1">«AI-тренажёр слов»</h3>
+                                        <p class="text-xs font-semibold text-brand-indigo dark:text-indigo-400 mb-2">Максим, 13 лет • 5 мес. обучения</p>
+                                        <p class="text-sm text-brand-muted dark:text-slate-400">Умный бот-помощник для проверки английских терминов с начислением баллов.</p>
+                                    </div>
+                                </div>
+                                <div class="px-5 pb-5">
+                                    <button onclick="openProjectModal(2)" class="w-full py-3 px-4 rounded-xl bg-brand-indigoLight dark:bg-indigo-950 hover:bg-brand-indigo hover:text-white text-brand-indigo dark:text-indigo-300 font-bold text-sm transition-all cursor-pointer">
+                                        ▶ Запустить и код
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ==================== РАЗДЕЛ 9: КУРСЫ ПО ВОЗРАСТАМ + СИМУЛЯТОР ДИАЛОГА ДЛЯ РОДИТЕЛЕЙ ==================== -->
+                    <section id="parents-section" class="scroll-mt-28 space-y-12 reveal-on-scroll">
+                        <!-- 9A. Курсы RocketKid по возрастам -->
+                        <div id="courses-section" class="space-y-6">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                <div>
+                                    <span class="text-xs font-extrabold uppercase tracking-wider text-brand-coral">Программы обучения</span>
+                                    <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-dark dark:text-white tracking-tight mt-1">
+                                        9. Курсы RocketKid и советы родителям
+                                    </h2>
+                                </div>
+
+                                <div class="flex flex-wrap gap-2">
+                                    <button onclick="filterCourses('all')" data-filter="all" class="course-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-brand-dark dark:bg-brand-indigo text-white cursor-pointer">Все</button>
+                                    <button onclick="filterCourses('6-8')" data-filter="6-8" class="course-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-brand-dark dark:text-slate-200 cursor-pointer">6–8 лет</button>
+                                    <button onclick="filterCourses('9-11')" data-filter="9-11" class="course-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-brand-dark dark:text-slate-200 cursor-pointer">9–11 лет</button>
+                                    <button onclick="filterCourses('12-16')" data-filter="12-16" class="course-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-brand-dark dark:text-slate-200 cursor-pointer">12–16 лет</button>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div data-age="6-8" class="course-card rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 flex flex-col justify-between shadow-soft">
+                                    <div>
+                                        <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 font-bold text-xs">6–8 лет</span>
+                                        <h3 class="text-lg font-extrabold text-brand-dark dark:text-white mt-3 mb-1.5">Scratch Junior & Логика</h3>
+                                        <p class="text-sm text-brand-muted dark:text-slate-400 mb-4">Визуальное программирование, мультфильмы и первые аркады без сложного синтаксиса.</p>
+                                    </div>
+                                    <button onclick="openTrialModal('Курс: Scratch Junior (6–8 лет)', '6-8')" class="w-full py-2.5 rounded-xl bg-brand-indigo hover:bg-brand-indigoDark text-white font-bold text-sm cursor-pointer">Записаться на пробный</button>
+                                </div>
+
+                                <div data-age="9-11" class="course-card rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 flex flex-col justify-between shadow-soft">
+                                    <div>
+                                        <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs">9–11 лет</span>
+                                        <h3 class="text-lg font-extrabold text-brand-dark dark:text-white mt-3 mb-1.5">Roblox Studio & Minecraft Edu</h3>
+                                        <p class="text-sm text-brand-muted dark:text-slate-400 mb-4">Создание 3D-игр, программирование агента-робота и первые скрипты на языке Lua.</p>
+                                    </div>
+                                    <button onclick="openTrialModal('Курс: Roblox & Minecraft (9–11 лет)', '9-11')" class="w-full py-2.5 rounded-xl bg-brand-indigo hover:bg-brand-indigoDark text-white font-bold text-sm cursor-pointer">Записаться на пробный</button>
+                                </div>
+
+                                <div data-age="12-16" class="course-card rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 flex flex-col justify-between shadow-soft">
+                                    <div>
+                                        <span class="px-3 py-1 rounded-full bg-indigo-100 text-brand-indigo font-bold text-xs">12–16 лет</span>
+                                        <h3 class="text-lg font-extrabold text-brand-dark dark:text-white mt-3 mb-1.5">Python & Искусственный интеллект</h3>
+                                        <p class="text-sm text-brand-muted dark:text-slate-400 mb-4">Telegram-боты, нейросети, игры на Pygame и фундамент промышленной разработки.</p>
+                                    </div>
+                                    <button onclick="openTrialModal('Курс: Python & AI (12–16 лет)', '12-16')" class="w-full py-2.5 rounded-xl bg-brand-indigo hover:bg-brand-indigoDark text-white font-bold text-sm cursor-pointer">Записаться на пробный</button>
+                                </div>
+
+                                <div data-age="12-16" class="course-card rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 flex flex-col justify-between shadow-soft">
+                                    <div>
+                                        <span class="px-3 py-1 rounded-full bg-indigo-100 text-brand-indigo font-bold text-xs">12–16 лет</span>
+                                        <h3 class="text-lg font-extrabold text-brand-dark dark:text-white mt-3 mb-1.5">Unity 3D & Веб-разработка</h3>
+                                        <p class="text-sm text-brand-muted dark:text-slate-400 mb-4">Создание 3D-проектов на C# и современных интерактивных сайтов в портфолио.</p>
+                                    </div>
+                                    <button onclick="openTrialModal('Курс: Unity & Web (12–16 лет)', '12-16')" class="w-full py-2.5 rounded-xl bg-brand-indigo hover:bg-brand-indigoDark text-white font-bold text-sm cursor-pointer">Записаться на пробный</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 9B. ИНТЕРАКТИВНЫЙ СИМУЛЯТОР ДИАЛОГА ДЛЯ РОДИТЕЛЕЙ -->
+                        <div class="rounded-3xl bg-gradient-to-br from-indigo-50 via-white to-amber-50 dark:from-slate-900 dark:via-slate-900 dark:to-indigo-950/50 border-2 border-brand-indigo/25 p-6 sm:p-8 shadow-soft space-y-5">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="px-3 py-1 rounded-full bg-brand-coral text-white text-xs font-extrabold uppercase tracking-wider">💬 Тренажёр поддержки без микроменеджмента • +35 XP</span>
+                                <span id="motivationScoreLabel" class="font-mono font-bold text-xs sm:text-sm text-brand-indigo dark:text-indigo-400">Мотивация ребёнка: 50%</span>
+                            </div>
+
+                            <h3 class="text-xl sm:text-2xl font-extrabold text-brand-dark dark:text-white">
+                                Симулятор диалога: «У меня ничего не работает, всё удаляю!»
+                            </h3>
+
+                            <!-- Шкала мотивации ребёнка -->
+                            <div class="w-full h-3 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                                <div id="childMotivationBar" class="h-full w-1/2 bg-amber-400 rounded-full transition-all duration-500"></div>
+                            </div>
+
+                            <!-- Реплика ребёнка -->
+                            <div class="p-4 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-start gap-3">
+                                <span class="text-2xl">😤</span>
+                                <div>
+                                    <div class="text-xs font-bold text-brand-muted dark:text-slate-400">Ребёнок (9 лет) расстроен из-за ошибки в игре:</div>
+                                    <p class="text-sm sm:text-base font-semibold text-brand-dark dark:text-white mt-0.5">
+                                        «Я уже три раза запускал, а персонаж всё равно проваливается сквозь платформу! Всё, удаляю проект!»
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Варианты ответа родителя -->
+                            <div class="space-y-2.5">
+                                <div class="text-xs font-bold uppercase tracking-wider text-brand-muted dark:text-slate-400">Как вы ответите? Выберите реплику:</div>
+                                <button onclick="chooseParentReply('control')" class="w-full text-left p-3.5 rounded-2xl bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 hover:border-brand-indigo text-sm font-medium transition-all cursor-pointer">
+                                    1) «Отойди, дай мне мышку — я сам сейчас всё поправлю, чтобы ты не кричал».
+                                </button>
+                                <button onclick="chooseParentReply('pressure')" class="w-full text-left p-3.5 rounded-2xl bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 hover:border-brand-indigo text-sm font-medium transition-all cursor-pointer">
+                                    2) «Потому что надо было внимательнее слушать учителя! Переделывай с самого начала».
+                                </button>
+                                <button onclick="chooseParentReply('coach')" class="w-full text-left p-3.5 rounded-2xl bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 hover:border-brand-mint text-sm font-medium transition-all cursor-pointer">
+                                    3) «Ого, настоящий баг! У всех разработчиков так бывает. Покажешь, какой блок отвечает за касание земли?»
+                                </button>
+                            </div>
+
+                            <!-- Реакция ребёнка -->
+                            <div id="parentSimOutcome" class="hidden p-4 rounded-2xl border-2 animate-pop">
+                                <div id="outcomeHeader" class="font-extrabold text-sm sm:text-base mb-1"></div>
+                                <p id="outcomeText" class="text-xs sm:text-sm leading-relaxed"></p>
+                            </div>
+                        </div>
+
+                        <!-- FAQ Аккордеон -->
+                        <div class="space-y-3" id="faqAccordion">
+                            <h3 class="text-xl font-extrabold text-brand-dark dark:text-white mb-2">Частые вопросы родителей (FAQ)</h3>
+                            <div class="accordion-item open rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 overflow-hidden">
+                                <button onclick="toggleAccordion(this)" class="w-full flex items-center justify-between gap-4 p-5 text-left font-bold text-base text-brand-dark dark:text-white hover:text-brand-indigo transition-colors cursor-pointer">
+                                    <span>Нужно ли родителям самим разбираться в программировании?</span>
+                                    <svg class="accordion-icon w-5 h-5 text-brand-indigo shrink-0 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                                </button>
+                                <div class="accordion-content">
+                                    <div class="accordion-inner">
+                                        <p class="px-5 pb-5 text-sm text-brand-muted dark:text-slate-400 leading-relaxed">
+                                            Совсем нет! Наставник помогает установить программы, проверяет код и мягко направляет ребёнка. Ваша главная суперсила — искренне интересоваться проектами ребёнка и тестировать его игры.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 overflow-hidden">
+                                <button onclick="toggleAccordion(this)" class="w-full flex items-center justify-between gap-4 p-5 text-left font-bold text-base text-brand-dark dark:text-white hover:text-brand-indigo transition-colors cursor-pointer">
+                                    <span>Какой компьютер или ноутбук понадобится для занятий?</span>
+                                    <svg class="accordion-icon w-5 h-5 text-brand-indigo shrink-0 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                                </button>
+                                <div class="accordion-content">
+                                    <div class="accordion-inner">
+                                        <p class="px-5 pb-5 text-sm text-brand-muted dark:text-slate-400 leading-relaxed">
+                                            Подойдёт любой исправный ноутбук или ПК на Windows или macOS со стабильным интернетом и микрофоном. Мощная игровая видеокарта на старте не требуется.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 overflow-hidden">
+                                <button onclick="toggleAccordion(this)" class="w-full flex items-center justify-between gap-4 p-5 text-left font-bold text-base text-brand-dark dark:text-white hover:text-brand-indigo transition-colors cursor-pointer">
+                                    <span>Что будет на бесплатном пробном уроке?</span>
+                                    <svg class="accordion-icon w-5 h-5 text-brand-indigo shrink-0 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                                </button>
+                                <div class="accordion-content">
+                                    <div class="accordion-inner">
+                                        <p class="px-5 pb-5 text-sm text-brand-muted dark:text-slate-400 leading-relaxed">
+                                            За 45 минут преподаватель познакомится с ребёнком, проведёт мини-диагностику логики, поможет собрать первую рабочую мини-игру и составит для вас персональный план развития.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ==================== РАЗДЕЛ 10: ГЕНЕРАТОР ИМЕННОГО СЕРТИФИКАТА (HTML5 CANVAS -> PNG) ==================== -->
+                    <section id="certificate-section" class="scroll-mt-28 space-y-6 reveal-on-scroll">
+                        <div class="rounded-[32px] bg-gradient-to-br from-[#0F172A] via-[#1E1B4B] to-[#312E81] p-6 sm:p-9 text-white shadow-2xl border border-indigo-400/25 space-y-6">
+                            <div>
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-mint/20 text-brand-mint font-extrabold text-xs uppercase tracking-wider mb-2">
+                                    🏅 Подарок юному разработчику • +30 XP за генерацию
+                                </span>
+                                <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
+                                    10. Генератор именного стартового бейджа-сертификата
+                                </h2>
+                                <p class="text-sm text-indigo-200 mt-1">
+                                    Введите имя ребёнка и выберите его суперсилу — мы создадим космический сертификат первооткрывателя, который можно скачать в PNG!
+                                </p>
+                            </div>
+
+                            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                                <!-- Форма настройки сертификата -->
+                                <div class="lg:col-span-5 space-y-4">
+                                    <div>
+                                        <label class="block text-xs font-bold uppercase tracking-wider text-indigo-200 mb-1.5">Имя ребёнка на сертификате</label>
+                                        <input type="text" id="certChildName" oninput="renderCertificateCanvas()" value="Артём" maxlength="24" placeholder="Например, Алиса" class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-indigo-300/60 focus:outline-none focus:border-amber-300 text-sm font-bold">
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-xs font-bold uppercase tracking-wider text-indigo-200 mb-1.5">Суперсила разработчика</label>
+                                        <select id="certSuperpower" onchange="renderCertificateCanvas()" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-white/20 text-white focus:outline-none focus:border-amber-300 text-sm font-bold">
+                                            <option value="Логик-архитектор">🧠 Логик-архитектор</option>
+                                            <option value="Создатель миров">🌍 Создатель миров</option>
+                                            <option value="Охотник за багами">🐞 Охотник за багами</option>
+                                            <option value="Геймдизайнер">🎮 Геймдизайнер</option>
+                                        </select>
+                                    </div>
+
+                                    <button onclick="downloadCertificatePNG()" class="w-full py-3.5 px-5 rounded-2xl bg-brand-coral hover:bg-brand-coralDark text-white font-extrabold text-sm shadow-coral-glow transition-all flex items-center justify-center gap-2 cursor-pointer">
+                                        <span>⬇️ Скачать сертификат (PNG)</span>
+                                    </button>
+                                </div>
+
+                                <!-- HTML5 Canvas предпросмотр сертификата -->
+                                <div class="lg:col-span-7">
+                                    <div class="rounded-2xl overflow-hidden border-2 border-indigo-400/30 shadow-2xl bg-slate-950">
+                                        <canvas id="certCanvas" class="w-full h-auto block"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                </article>
+
+                <!-- ==================== ЛИПКИЙ САЙДБАР (SCROLL-SPY + ФОРМА + XP КАРТОЧКА) ==================== -->
+                <aside class="w-full lg:w-[32%] lg:sticky lg:top-24 space-y-6">
+                    
+                    <!-- Карточка текущего прогресса XP -->
+                    <div class="rounded-3xl bg-gradient-to-r from-brand-indigo to-purple-600 p-5 text-white shadow-glow">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-100">Ваш прогресс в гайде</span>
+                            <span id="sidebarXpBadge" class="font-mono font-extrabold text-sm bg-white/20 px-2.5 py-0.5 rounded-lg">0 XP</span>
+                        </div>
+                        <div class="text-lg font-extrabold mb-2" id="sidebarRankTitle">Ранг: Новичок</div>
+                        <div class="w-full h-2 rounded-full bg-black/25 overflow-hidden mb-2">
+                            <div id="sidebarXpBar" class="h-full w-[5%] bg-amber-300 rounded-full transition-all duration-300"></div>
+                        </div>
+                        <p class="text-[11px] text-indigo-100">
+                            Тестируйте код в песочнице и чините баги, чтобы открыть звание «Архитектор будущего»!
+                        </p>
+                    </div>
+
+                    <!-- Scroll-Spy Оглавление -->
+                    <div class="rounded-3xl bg-white dark:bg-slate-900 p-5 border border-slate-200/80 dark:border-slate-800 shadow-soft">
+                        <div class="text-xs font-extrabold uppercase tracking-wider text-brand-muted dark:text-slate-400 mb-3">
+                            Оглавление статьи
+                        </div>
+                        <nav class="flex flex-col space-y-1 text-xs sm:text-[13px]" id="tocNav">
+                            <a href="#why-code" class="toc-link active py-1.5 px-3 rounded-r-xl border-l-2 border-transparent text-brand-muted dark:text-slate-400 hover:text-brand-indigo transition-all">1. Зачем ребёнку код + аналитика</a>
+                            <a href="#readiness-check" class="toc-link py-1.5 px-3 rounded-r-xl border-l-2 border-transparent text-brand-muted dark:text-slate-400 hover:text-brand-indigo transition-all">2. Чек-лист готовности (6 пунктов)</a>
+                            <a href="#sandbox-section" class="toc-link py-1.5 px-3 rounded-r-xl border-l-2 border-transparent text-brand-muted dark:text-slate-400 hover:text-brand-indigo transition-all">3. Scratch-песочница + X-Ray код</a>
+                            <a href="#tools-section" class="toc-link py-1.5 px-3 rounded-r-xl border-l-2 border-transparent text-brand-muted dark:text-slate-400 hover:text-brand-indigo transition-all">4. Выбор языков и сред</a>
+                            <a href="#debug-section" class="toc-link py-1.5 px-3 rounded-r-xl border-l-2 border-transparent text-brand-muted dark:text-slate-400 hover:text-brand-indigo transition-all">5. Лаборатория «Почини баг!»</a>
+                            <a href="#wizard-section" class="toc-link py-1.5 px-3 rounded-r-xl border-l-2 border-transparent text-brand-muted dark:text-slate-400 hover:text-brand-indigo transition-all">6. Подбор маршрута за 20 сек</a>
+                            <a href="#timeline-section" class="toc-link py-1.5 px-3 rounded-r-xl border-l-2 border-transparent text-brand-muted dark:text-slate-400 hover:text-brand-indigo transition-all">7. Прогресс 1 / 3 / 6 / 12 мес</a>
+                            <a href="#projects-section" class="toc-link py-1.5 px-3 rounded-r-xl border-l-2 border-transparent text-brand-muted dark:text-slate-400 hover:text-brand-indigo transition-all">8. Проекты учеников (демо)</a>
+                            <a href="#parents-section" class="toc-link py-1.5 px-3 rounded-r-xl border-l-2 border-transparent text-brand-muted dark:text-slate-400 hover:text-brand-indigo transition-all">9. Курсы и симулятор диалога</a>
+                            <a href="#certificate-section" class="toc-link py-1.5 px-3 rounded-r-xl border-l-2 border-transparent text-brand-muted dark:text-slate-400 hover:text-brand-indigo transition-all">10. Генератор сертификата PNG</a>
+                        </nav>
+                    </div>
+
+                    <!-- Липкая форма записи (автозаполняется из Визарда) -->
+                    <div id="sidebarFormCard" class="rounded-3xl bg-white dark:bg-slate-900 p-6 border-2 border-brand-indigo/20 shadow-soft">
+                        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-mintLight dark:bg-emerald-950 text-brand-mint font-bold text-xs mb-2.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-brand-mint animate-ping"></span>
+                            Бесплатно • 45 минут
+                        </div>
+                        <h3 class="text-lg font-extrabold text-brand-dark dark:text-white leading-snug mb-1.5">
+                            Записаться на пробный урок
+                        </h3>
+                        <p id="sidebarSelectedTrack" class="text-xs text-brand-muted dark:text-slate-400 mb-4">
+                            Индивидуальный вводный урок 1-на-1 с наставником
+                        </p>
+
+                        <form id="sidebarLeadForm" onsubmit="handleFormSubmit(event, 'Сайдбар')" class="space-y-3">
+                            <input type="hidden" id="sidebarTrackInput" name="selectedTrack" value="Базовая диагностика">
+                            <input type="text" name="parentName" required placeholder="Ваше имя" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-brand-indigo focus:outline-none text-sm dark:text-white">
+                            <select id="sidebarAgeSelect" name="childAge" required class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-brand-indigo focus:outline-none text-sm text-brand-dark dark:text-white">
+                                <option value="" disabled selected>Возраст ребёнка</option>
+                                <option value="6-8">6–8 лет (Scratch Junior)</option>
+                                <option value="9-11">9–11 лет (Roblox / Minecraft)</option>
+                                <option value="12-16">12–16 лет (Python / Unity / Web)</option>
+                            </select>
+                            <input type="text" name="contact" required placeholder="Телефон или @Telegram" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-brand-indigo focus:outline-none text-sm dark:text-white">
+                            <button type="submit" class="w-full py-3.5 px-5 rounded-xl bg-brand-coral hover:bg-brand-coralDark text-white font-bold text-sm shadow-coral-glow transition-all cursor-pointer">
+                                Забронировать бесплатно
+                            </button>
+                        </form>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <!-- ==================== 4. НИЖНИЙ КОНВЕРСИОННЫЙ БЛОК ==================== -->
+    <section class="py-12 px-4 sm:px-6 lg:px-8 reveal-on-scroll">
+        <div class="max-w-7xl mx-auto">
+            <div class="rounded-[32px] bg-gradient-to-br from-[#0F172A] via-[#1E1B4B] to-[#3730A3] p-8 sm:p-12 text-white shadow-2xl relative overflow-hidden">
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-4">
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-white/10 text-amber-300 font-bold text-xs uppercase tracking-wider">🚀 Первый шаг в IT</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold leading-tight">
+                            Подарите ребёнку первый успех в программировании уже на этой неделе
+                        </h2>
+                        <p class="text-sm sm:text-base text-indigo-100/90 max-w-xl">
+                            На бесплатном вводном занятии ребёнок соберёт свою первую игру, а вы получите рекомендации по выбору направления.
+                        </p>
+                    </div>
+                    <div class="lg:col-span-5">
+                        <form onsubmit="handleFormSubmit(event, 'Нижний баннер')" class="rounded-3xl bg-white dark:bg-slate-900 p-6 text-brand-dark dark:text-white space-y-3.5 shadow-xl">
+                            <input type="text" name="parentName" required placeholder="Имя родителя" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                            <select name="childAge" required class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                                <option value="" disabled selected>Возраст ребёнка</option>
+                                <option value="6-8">6–8 лет</option>
+                                <option value="9-11">9–11 лет</option>
+                                <option value="12-16">12–16 лет</option>
+                            </select>
+                            <input type="text" name="contact" required placeholder="Телефон или @Telegram" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                            <button type="submit" class="w-full py-3.5 rounded-xl bg-brand-coral hover:bg-brand-coralDark text-white font-extrabold text-sm shadow-coral-glow cursor-pointer">
+                                Попробовать бесплатно
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ФУТЕР ==================== -->
+    <footer class="bg-white dark:bg-[#0F172A] border-t border-slate-200/80 dark:border-slate-800 py-10 mt-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-brand-muted dark:text-slate-400">
+            <div class="flex items-center gap-2.5">
+                <span class="font-display font-extrabold text-base text-brand-dark dark:text-white">Rocket<span class="text-brand-indigo">Kid</span></span>
+                <span>• Онлайн-школа программирования для детей 6–16 лет</span>
+            </div>
+            <p>© 2026 RocketKid. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <!-- ==================== ПЛАВАЮЩИЙ ЧАТ-ВИДЖЕТ «РОКЕТ-ПОМОЩНИК» ==================== -->
+    <div class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40">
+        <div id="rocketBotDrawer" class="hidden mb-3 w-[315px] sm:w-[350px] rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden animate-pop">
+            <div class="bg-gradient-to-r from-brand-indigo to-purple-600 p-4 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <span class="text-xl">🤖</span>
+                    <div>
+                        <div class="font-bold text-sm">Рокет-помощник</div>
+                        <div class="text-[11px] text-indigo-100">Быстрые ответы для родителей</div>
+                    </div>
+                </div>
+                <button onclick="toggleRocketBot()" class="p-1.5 rounded-lg hover:bg-white/15 text-white cursor-pointer">✕</button>
+            </div>
+            <div class="p-4 space-y-2.5 max-h-[300px] overflow-y-auto bg-slate-50 dark:bg-slate-950" id="botChatBody">
+                <div class="p-3 rounded-2xl rounded-tl-none bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-xs text-brand-dark dark:text-slate-200">
+                    Привет! 👋 Нажмите на интересующий вопрос ниже:
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                    <button onclick="askRocketBot('price')" class="px-2.5 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-brand-indigo dark:text-indigo-300 font-semibold text-xs cursor-pointer">💰 Стоимость занятий</button>
+                    <button onclick="askRocketBot('trial')" class="px-2.5 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-brand-indigo dark:text-indigo-300 font-semibold text-xs cursor-pointer">🚀 Как идёт пробный урок</button>
+                    <button onclick="askRocketBot('pc')" class="px-2.5 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-brand-indigo dark:text-indigo-300 font-semibold text-xs cursor-pointer">💻 Требования к ПК</button>
+                    <button onclick="askRocketBot('schedule')" class="px-2.5 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-brand-indigo dark:text-indigo-300 font-semibold text-xs cursor-pointer">📅 График обучения</button>
+                </div>
+            </div>
+            <div class="p-3 bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800 flex gap-2">
+                <button onclick="toggleRocketBot(); openTrialModal('Из чата Рокет-помощника')" class="w-full py-2 px-3 rounded-xl bg-brand-coral text-white font-bold text-xs cursor-pointer">
+                    Записаться на бесплатный урок
+                </button>
+            </div>
+        </div>
+
+        <button onclick="toggleRocketBot()" class="ml-auto flex items-center gap-2 px-4 py-3 rounded-2xl bg-brand-dark dark:bg-brand-indigo hover:bg-brand-indigo text-white shadow-xl border border-white/10 transition-all cursor-pointer">
+            <span class="text-lg">🤖</span>
+            <span class="hidden sm:inline text-xs font-bold">Рокет-помощник</span>
+        </button>
+    </div>
+
+    <!-- ==================== МОДАЛЬНОЕ ОКНО: ЗАПИСЬ НА УРОК ==================== -->
+    <div id="trialModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-brand-dark/65 backdrop-blur-sm">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 sm:p-8 relative shadow-2xl animate-pop">
+            <button onclick="closeTrialModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-brand-dark dark:text-white cursor-pointer">✕</button>
+            <span class="inline-block px-3 py-1 rounded-full bg-brand-indigoLight dark:bg-indigo-950 text-brand-indigo dark:text-indigo-300 font-bold text-xs mb-3">🚀 Бесплатный вводный урок</span>
+            <h3 class="text-2xl font-extrabold text-brand-dark dark:text-white mb-1">Запишитесь на занятие</h3>
+            <p id="modalContextSubtitle" class="text-xs sm:text-sm text-brand-muted dark:text-slate-400 mb-5">Соберём первую мини-игру за 45 минут</p>
+
+            <form onsubmit="handleFormSubmit(event, 'Модальное окно')" class="space-y-3.5">
+                <input type="text" name="parentName" required placeholder="Ваше имя" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm dark:text-white">
+                <select id="modalAgeSelect" name="childAge" required class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm dark:text-white">
+                    <option value="" disabled selected>Возраст ребёнка</option>
+                    <option value="6-8">6–8 лет</option>
+                    <option value="9-11">9–11 лет</option>
+                    <option value="12-16">12–16 лет</option>
+                </select>
+                <input type="text" name="contact" required placeholder="Телефон или @Telegram" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm dark:text-white">
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-brand-coral hover:bg-brand-coralDark text-white font-bold text-sm shadow-coral-glow cursor-pointer">
+                    Забронировать бесплатный урок
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== МОДАЛЬНОЕ ОКНО: ПРОЕКТ УЧЕНИКА (ЖИВОЕ ДЕМО + КОД) ==================== -->
+    <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-brand-dark/65 backdrop-blur-sm">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-2xl w-full p-6 sm:p-8 relative shadow-2xl max-h-[92vh] overflow-y-auto animate-pop">
+            <button onclick="closeProjectModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-brand-dark dark:text-white cursor-pointer">✕</button>
+            <span id="projModalTag" class="inline-block px-3 py-1 rounded-full bg-brand-indigoLight dark:bg-indigo-950 text-brand-indigo dark:text-indigo-300 font-bold text-xs mb-2"></span>
+            <h3 id="projModalTitle" class="text-2xl font-extrabold text-brand-dark dark:text-white mb-1"></h3>
+            <p id="projModalAuthor" class="text-xs font-semibold text-brand-muted dark:text-slate-400 mb-4"></p>
+
+            <div class="flex gap-2 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 mb-4">
+                <button onclick="switchProjectModalTab('demo')" id="pmTabDemo" class="flex-1 py-2 px-3 rounded-lg text-xs font-bold bg-brand-indigo text-white cursor-pointer">🎮 Играть в демо</button>
+                <button onclick="switchProjectModalTab('code')" id="pmTabCode" class="flex-1 py-2 px-3 rounded-lg text-xs font-bold text-brand-muted dark:text-slate-300 cursor-pointer">💻 Исходный код</button>
+            </div>
+
+            <div id="pmDemoPane" class="rounded-2xl bg-slate-900 text-white p-5 mb-5 min-h-[190px]"></div>
+            <div id="pmCodePane" class="hidden rounded-2xl bg-[#090D1A] text-indigo-200 p-4 font-mono text-xs overflow-x-auto mb-5">
+                <pre id="projModalCode" class="leading-relaxed"></pre>
+            </div>
+
+            <button onclick="closeProjectModal(); openTrialModal('После теста проекта ученика')" class="w-full py-3.5 rounded-xl bg-brand-coral text-white font-bold text-sm cursor-pointer">
+                Записать ребёнка на пробный урок
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== МОДАЛЬНОЕ ОКНО: ТАБЛИЦА XP ==================== -->
+    <div id="xpModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-brand-dark/65 backdrop-blur-sm">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 sm:p-7 relative shadow-2xl animate-pop">
+            <button onclick="closeXpModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center dark:text-white cursor-pointer">✕</button>
+            <div class="text-3xl mb-2">🏆</div>
+            <h3 class="text-xl font-extrabold text-brand-dark dark:text-white mb-1">Ваш прогресс наставника</h3>
+            <p class="text-xs text-brand-muted dark:text-slate-400 mb-4">Ранги: Новичок (0+) → Исследователь (90+) → Архитектор будущего (220+)</p>
+            <div class="p-4 rounded-2xl bg-indigo-50 dark:bg-indigo-950/70 mb-4 flex items-center justify-between">
+                <span id="xpModalRank" class="font-extrabold text-brand-dark dark:text-white">Новичок</span>
+                <span id="xpModalPoints" class="font-mono font-extrabold text-brand-indigo dark:text-indigo-300">0 XP</span>
+            </div>
+            <button onclick="closeXpModal()" class="w-full py-3 rounded-xl bg-brand-indigo text-white font-bold text-sm cursor-pointer">Продолжить изучение</button>
+        </div>
+    </div>
+
+    <!-- TOAST УВЕДОМЛЕНИЕ -->
+    <div id="successToast" class="fixed bottom-5 left-5 z-50 hidden max-w-sm bg-white dark:bg-slate-900 border-2 border-brand-mint rounded-2xl p-4 shadow-2xl animate-pop">
+        <div class="flex items-start gap-3">
+            <div id="toastIcon" class="w-9 h-9 rounded-xl bg-brand-mintLight dark:bg-emerald-950 text-brand-mint flex items-center justify-center shrink-0 font-bold">✓</div>
+            <div>
+                <h4 id="toastTitle" class="font-bold text-sm text-brand-dark dark:text-white">Готово!</h4>
+                <p id="toastMessage" class="text-xs text-brand-muted dark:text-slate-400 mt-0.5"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ЛОГИКА ВСЕХ ИНТЕРАКТИВОВ ==================== -->
+    <script>
+        // ==================== 1. WEB AUDIO API (8-БИТНЫЕ ЗВУКИ) ====================
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        function play8BitTone(type) {
+            if (!soundEnabled) return;
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (type === 'click') {
+                    osc.type = 'square';
+                    osc.frequency.setValueAtTime(520, now);
+                    osc.frequency.exponentialRampToValueAtTime(760, now + 0.06);
+                    gain.gain.setValueAtTime(0.04, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+                    osc.start(now);
+                    osc.stop(now + 0.07);
+                } else if (type === 'star') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(660, now);
+                    osc.frequency.setValueAtTime(990, now + 0.07);
+                    gain.gain.setValueAtTime(0.07, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+                    osc.start(now);
+                    osc.stop(now + 0.18);
+                } else if (type === 'xp') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(587.33, now);
+                    osc.frequency.setValueAtTime(880, now + 0.08);
+                    gain.gain.setValueAtTime(0.06, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+                    osc.start(now);
+                    osc.stop(now + 0.22);
+                } else if (type === 'win') {
+                    osc.type = 'square';
+                    [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+                    });
+                    gain.gain.setValueAtTime(0.05, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+                    osc.start(now);
+                    osc.stop(now + 0.42);
+                }
+            } catch (e) {}
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('soundIcon').textContent = soundEnabled ? '🔊' : '🔇';
+            if (soundEnabled) play8BitTone('click');
+        }
+
+        // ==================== 2. ПЕРЕКЛЮЧАТЕЛЬ ТЕМЫ (LIGHT / DARK) ====================
+        let isDarkMode = false;
+        function toggleTheme() {
+            isDarkMode = !isDarkMode;
+            document.documentElement.classList.toggle('dark', isDarkMode);
+            document.getElementById('themeIcon').textContent = isDarkMode ? '🌙' : '☀️';
+            document.getElementById('themeLabel').textContent = isDarkMode ? 'Космическая ночь' : 'Дневной кампус';
+            play8BitTone('click');
+        }
+
+        // ==================== 3. СИСТЕМА XP И РАНГОВ ====================
+        let userXP = 0;
+        const awardedKeys = new Set();
+
+        function addXP(points, reason, uniqueKey = null) {
+            if (uniqueKey && awardedKeys.has(uniqueKey)) return;
+            if (uniqueKey) awardedKeys.add(uniqueKey);
+
+            userXP += points;
+            let rank = 'Новичок';
+            if (userXP >= 220) rank = 'Архитектор будущего';
+            else if (userXP >= 90) rank = 'Исследователь';
+
+            document.getElementById('xpPointsDisplay').textContent = `${userXP} XP`;
+            document.getElementById('xpRankDisplay').textContent = rank;
+            document.getElementById('sidebarXpBadge').textContent = `${userXP} XP`;
+            document.getElementById('sidebarRankTitle').textContent = `Ранг: ${rank}`;
+            document.getElementById('sidebarXpBar').style.width = `${Math.min(100, Math.max(6, (userXP / 250) * 100))}%`;
+
+            play8BitTone('xp');
+            showToast(`+${points} XP • ${rank}`, reason, '🏆');
+        }
+
+        function showToast(title, msg, icon = '✓') {
+            const toast = document.getElementById('successToast');
+            document.getElementById('toastTitle').textContent = title;
+            document.getElementById('toastMessage').textContent = msg;
+            document.getElementById('toastIcon').textContent = icon;
+            toast.classList.remove('hidden');
+            clearTimeout(window.toastTimeout);
+            window.toastTimeout = setTimeout(() => toast.classList.add('hidden'), 4000);
+        }
+
+        function launchConfetti() {
+            const colors = ['#4F46E5', '#FF6B35', '#10B981', '#FBBF24', '#EC4899'];
+            for (let i = 0; i < 40; i++) {
+                const el = document.createElement('div');
+                el.className = 'confetti-piece rounded-sm';
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                el.style.animationDuration = (1.7 + Math.random() * 1.3) + 's';
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 3200);
+            }
+        }
+
+        function showXpSummaryModal() {
+            document.getElementById('xpModalPoints').textContent = `${userXP} XP`;
+            document.getElementById('xpModalRank').textContent = document.getElementById('xpRankDisplay').textContent;
+            const m = document.getElementById('xpModal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+        function closeXpModal() {
+            const m = document.getElementById('xpModal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        // ==================== 4. АНАЛИТИКА IT-РЫНКА 2015–2026 ====================
+        const chartModes = {
+            ict: {
+                caption: 'Динамика 2015–2026: количество ICT-специалистов выросло на +78%, а автоматизация проникла в медицину, дизайн и финансы.',
+                bars: [
+                    { label: 'Рост ICT-специалистов', val: '+78%', w: '84%', color: 'bg-brand-indigo', sub: '2015 → 2026 мировой тренд' },
+                    { label: 'Вакансии с Python / AI', val: '3.4×', w: '91%', color: 'bg-brand-coral', sub: 'Самый востребованный стек' },
+                    { label: 'Старт детей до 12 лет', val: '68%', w: '68%', color: 'bg-brand-mint', sub: 'Учатся через создание игр' }
+                ]
+            },
+            literacy: {
+                caption: 'Цифровая грамотность школьников в 2026 году: дети, освоившие базовые алгоритмы до 11 лет, на 40% увереннее решают олимпиадные задачи.',
+                bars: [
+                    { label: 'Логика и математика', val: '+42%', w: '79%', color: 'bg-brand-mint', sub: 'Улучшение школьной успеваемости' },
+                    { label: 'Проектная работа', val: '86%', w: '86%', color: 'bg-brand-indigo', sub: 'Доводят идеи до готового демо' },
+                    { label: 'Осознанное время у ПК', val: '2.8×', w: '74%', color: 'bg-brand-coral', sub: 'Меньше бесцельного скроллинга' }
+                ]
+            }
+        };
+
+        function switchChartMode(mode) {
+            play8BitTone('click');
+            document.getElementById('chartBtnIct').className = mode === 'ict'
+                ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-brand-indigo text-white shadow-sm cursor-pointer'
+                : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-brand-muted dark:text-slate-300 cursor-pointer';
+            document.getElementById('chartBtnLiteracy').className = mode === 'literacy'
+                ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-brand-indigo text-white shadow-sm cursor-pointer'
+                : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-brand-muted dark:text-slate-300 cursor-pointer';
+
+            const data = chartModes[mode];
+            document.getElementById('chartCaption').textContent = data.caption;
+            document.getElementById('chartContainer').innerHTML = data.bars.map(b => `
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold text-brand-dark dark:text-slate-200">${b.label}</span>
+                        <span class="font-mono font-extrabold text-sm text-brand-indigo dark:text-indigo-400">${b.val}</span>
+                    </div>
+                    <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden mb-1.5">
+                        <div class="h-full ${b.color} rounded-full transition-all duration-500" style="width:${b.w}"></div>
+                    </div>
+                    <div class="text-[11px] text-brand-muted dark:text-slate-400">${b.sub}</div>
+                </div>
+            `).join('');
+        }
+
+        // ==================== 5. ЧЕК-ЛИСТ ГОТОВНОСТИ (6 ПУНКТОВ) ====================
+        document.querySelectorAll('.readiness-cb').forEach(cb => {
+            cb.addEventListener('change', (e) => {
+                if (e.target.checked) addXP(15, 'Отмечен пункт готовности ребёнка!', e.target.dataset.xpId);
+                updateReadinessUI();
+            });
+        });
+
+        function updateReadinessUI() {
+            const count = document.querySelectorAll('.readiness-cb:checked').length;
+            document.getElementById('checkCounter').textContent = `Выбрано: ${count} из 6`;
+            const badge = document.getElementById('resultBadge');
+            const title = document.getElementById('resultTitle');
+            const desc = document.getElementById('resultDesc');
+
+            if (count === 0) {
+                badge.textContent = 'Отметьте пункты выше';
+                title.textContent = 'Получите персональную рекомендацию старта';
+                desc.textContent = 'Подскажем оптимальный формат: игровой тренажёр с наставником или проектный курс.';
+            } else if (count <= 2) {
+                badge.textContent = 'Мягкий старт (1–2 балла)';
+                title.textContent = 'Идеально начать с визуальных блоков Scratch Junior';
+                desc.textContent = 'Короткие игровые миссии по 25 минут помогут развить усидчивость и интерес без усталости.';
+            } else if (count <= 4) {
+                badge.textContent = 'Отличная готовность (3–4 балла)';
+                title.textContent = 'Ребёнок готов к созданию первых игр в Scratch или Minecraft';
+                desc.textContent = 'Уже на вводном занятии он соберёт управляемого персонажа и поймёт логику циклов.';
+            } else {
+                badge.textContent = 'Максимум готовности (5–6 баллов) 🚀';
+                title.textContent = 'Можно смело запускать проектный трек (Roblox Lua / Python)';
+                desc.textContent = 'Высокая любознательность позволит быстро перейти от блоков к текстовому коду и 3D-мирам.';
+            }
+        }
+
+        // ==================== 6. SCRATCH-ПЕСОЧНИЦА 6x5 + X-RAY КОД + LEVEL EDITOR ====================
+        // Направления: 0=Право, 1=Вниз, 2=Лево, 3=Вверх
+        const presetLevels = [
+            {
+                title: 'Уровень 1: Первый полёт к порталу',
+                hint: '💡 Соберите звезду ⭐ и долетите до портала 🌀 с помощью «🔁 Повторить 3×» и «▲ Вперёд».',
+                start: { x: 0, y: 2, dir: 0 },
+                portal: { x: 4, y: 2 },
+                stars: [{ x: 3, y: 2 }],
+                asteroids: [{ x: 2, y: 1 }, { x: 2, y: 3 }],
+                defaultScript: ['repeat3']
+            },
+            {
+                title: 'Уровень 2: Поворот на орбите',
+                hint: '💡 Долетите до верхней звезды, поверните вправо (вниз) и войдите в портал!',
+                start: { x: 1, y: 1, dir: 0 },
+                portal: { x: 4, y: 3 },
+                stars: [{ x: 4, y: 1 }],
+                asteroids: [{ x: 2, y: 2 }, { x: 3, y: 3 }],
+                defaultScript: ['repeat3', 'right']
+            },
+            {
+                title: 'Уровень 3: Прыжок через астероид',
+                hint: '💡 Используйте «⚡ Прыжок через клетку», чтобы перелететь метеорит!',
+                start: { x: 0, y: 2, dir: 0 },
+                portal: { x: 5, y: 2 },
+                stars: [{ x: 2, y: 2 }, { x: 4, y: 2 }],
+                asteroids: [{ x: 1, y: 2 }, { x: 3, y: 2 }],
+                defaultScript: ['jump']
+            },
+            {
+                title: '👑 Уровень 4 (Босс): Галактический лабиринт',
+                hint: '👑 Соберите обе звезды, обойдите пояс астероидов и активируйте портал!',
+                start: { x: 0, y: 0, dir: 0 },
+                portal: { x: 5, y: 4 },
+                stars: [{ x: 3, y: 0 }, { x: 3, y: 4 }],
+                asteroids: [{ x: 1, y: 1 }, { x: 2, y: 1 }, { x: 4, y: 1 }, { x: 2, y: 3 }, { x: 4, y: 3 }],
+                defaultScript: ['repeat3', 'right']
+            }
+        ];
+
+        let customLevelData = {
+            title: '🛠️ Свой уровень (Custom)',
+            hint: '🛠️ Нажмите «▶ Запустить код», чтобы пройти созданный вами уровень!',
+            start: { x: 0, y: 2, dir: 0 },
+            portal: { x: 5, y: 2 },
+            stars: [{ x: 3, y: 2 }],
+            asteroids: [{ x: 2, y: 1 }],
+            defaultScript: ['repeat3']
+        };
+
+        const cmdCatalog = {
+            forward: { label: '▲ Вперёд', color: 'bg-blue-500', py: 'rocket.move_forward(1)', js: 'rocket.moveForward(1);' },
+            right: { label: '↻ Вправо', color: 'bg-amber-500', py: 'rocket.turn_right()', js: 'rocket.turnRight();' },
+            left: { label: '↺ Влево', color: 'bg-purple-500', py: 'rocket.turn_left()', js: 'rocket.turnLeft();' },
+            jump: { label: '⚡ Прыжок', color: 'bg-emerald-500', py: 'rocket.hyper_jump(2)', js: 'rocket.hyperJump(2);' },
+            repeat3: { label: '🔁 Повторить 3×', color: 'bg-pink-500', py: 'for step in range(3): rocket.move_forward(1)', js: 'for (let i = 0; i < 3; i++) { rocket.moveForward(1); }' }
+        };
+
+        let activeSbMode = 0; // 0..3 или 'editor'
+        let isEditingGrid = false;
+        let xrayLanguage = 'python';
+        let sbScript = [];
+        let sbPos = { x: 0, y: 2, dir: 0, starsCollected: [] };
+        let sbRunning = false;
+
+        function getCurrentLevelObj() {
+            return activeSbMode === 'editor' ? customLevelData : presetLevels[activeSbMode];
+        }
+
+        function loadSandboxLevel(idx) {
+            if (sbRunning) return;
+            play8BitTone('click');
+            activeSbMode = idx;
+            isEditingGrid = false;
+            document.getElementById('editorToolbar').classList.add('hidden');
+            document.getElementById('sandboxWinBanner').classList.add('hidden');
+
+            document.querySelectorAll('.sb-lvl-btn').forEach(b => {
+                b.className = 'sb-lvl-btn px-3 py-2 rounded-xl text-xs font-bold text-indigo-200 hover:text-white transition-all cursor-pointer';
+            });
+            document.getElementById(`lvlBtn${idx}`).className = 'sb-lvl-btn px-3 py-2 rounded-xl text-xs font-bold bg-brand-coral text-white shadow-sm transition-all cursor-pointer';
+
+            const lvl = getCurrentLevelObj();
+            document.getElementById('sbLevelTitle').textContent = lvl.title;
+            document.getElementById('sbHintText').textContent = lvl.hint;
+            sbScript = [...lvl.defaultScript];
+            resetSandboxPosition();
+            renderScriptAndXray();
+        }
+
+        function enableLevelEditor() {
+            if (sbRunning) return;
+            play8BitTone('click');
+            activeSbMode = 'editor';
+            isEditingGrid = true;
+            document.getElementById('editorToolbar').classList.remove('hidden');
+            document.getElementById('sandboxWinBanner').classList.add('hidden');
+
+            document.querySelectorAll('.sb-lvl-btn').forEach(b => {
+                b.className = 'sb-lvl-btn px-3 py-2 rounded-xl text-xs font-bold text-indigo-200 hover:text-white transition-all cursor-pointer';
+            });
+            document.getElementById('lvlBtnEditor').className = 'sb-lvl-btn px-3 py-2 rounded-xl text-xs font-bold bg-emerald-500 text-slate-950 shadow-sm transition-all cursor-pointer ml-auto';
+
+            document.getElementById('sbLevelTitle').textContent = customLevelData.title;
+            resetSandboxPosition();
+            renderScriptAndXray();
+        }
+
+        function finishEditingLevel() {
+            isEditingGrid = false;
+            document.getElementById('editorToolbar').classList.add('hidden');
+            resetSandboxPosition();
+            play8BitTone('click');
+        }
+
+        function handleGridCellClick(x, y) {
+            if (!isEditingGrid || sbRunning) return;
+            const lvl = customLevelData;
+            if (lvl.start.x === x && lvl.start.y === y) return; // Клетка старта ракеты защищена
+
+            play8BitTone('click');
+            const astIdx = lvl.asteroids.findIndex(a => a.x === x && a.y === y);
+            const starIdx = lvl.stars.findIndex(s => s.x === x && s.y === y);
+            const isPortal = lvl.portal.x === x && lvl.portal.y === y;
+
+            // Цикл: Пусто -> Астероид -> Звезда -> Портал -> Пусто
+            if (astIdx === -1 && starIdx === -1 && !isPortal) {
+                lvl.asteroids.push({ x, y });
+            } else if (astIdx !== -1) {
+                lvl.asteroids.splice(astIdx, 1);
+                lvl.stars.push({ x, y });
+            } else if (starIdx !== -1) {
+                lvl.stars.splice(starIdx, 1);
+                lvl.portal = { x, y };
+            } else if (isPortal) {
+                // Оставляем портал хотя бы где-то, если кликнули по нему — убираем в угол
+                lvl.portal = { x: 5, y: 4 };
+            }
+            resetSandboxPosition();
+        }
+
+        function resetSandboxPosition() {
+            if (sbRunning) return;
+            const lvl = getCurrentLevelObj();
+            sbPos = { x: lvl.start.x, y: lvl.start.y, dir: lvl.start.dir, starsCollected: [] };
+            renderSandboxGrid();
+        }
+
+        function renderSandboxGrid() {
+            const lvl = getCurrentLevelObj();
+            const grid = document.getElementById('sandboxGrid');
+            document.getElementById('sbStarsCounter').textContent = `Звёзды: ${sbPos.starsCollected.length}/${lvl.stars.length} • Портал 🌀`;
+
+            const rotMap = { 0: 'rotate(0deg)', 1: 'rotate(90deg)', 2: 'rotate(180deg)', 3: 'rotate(-90deg)' };
+            let html = '';
+
+            for (let y = 0; y < 5; y++) {
+                for (let x = 0; x < 6; x++) {
+                    const isRocket = sbPos.x === x && sbPos.y === y;
+                    const isAst = lvl.asteroids.some(a => a.x === x && a.y === y);
+                    const starIdx = lvl.stars.findIndex(s => s.x === x && s.y === y);
+                    const hasStar = starIdx !== -1 && !sbPos.starsCollected.includes(starIdx);
+                    const isPortal = lvl.portal.x === x && lvl.portal.y === y;
+
+                    let bg = 'bg-slate-800/90 border-indigo-500/20';
+                    let content = '';
+
+                    if (isAst) {
+                        bg = 'bg-rose-950/65 border-rose-500/35';
+                        content = '<span class="text-xl sm:text-2xl select-none">☄️</span>';
+                    } else if (hasStar) {
+                        bg = 'bg-amber-500/15 border-amber-400/45';
+                        content = '<span class="text-xl sm:text-2xl animate-pulse select-none">⭐</span>';
+                    } else if (isPortal) {
+                        bg = 'bg-purple-500/20 border-purple-400/50';
+                        content = '<span class="text-xl sm:text-2xl select-none">🌀</span>';
+                    }
+
+                    if (isRocket) {
+                        bg = 'bg-brand-indigo/45 border-brand-indigo shadow-glow';
+                        content = `<span class="text-2xl sm:text-3xl transition-transform duration-300 inline-block select-none" style="transform:${rotMap[sbPos.dir]}">🚀</span>`;
+                    }
+
+                    const cursorClass = isEditingGrid ? 'cursor-pointer hover:ring-2 hover:ring-emerald-400' : '';
+                    html += `<div onclick="handleGridCellClick(${x}, ${y})" class="rounded-xl border ${bg} ${cursorClass} flex items-center justify-center transition-all">${content}</div>`;
+                }
+            }
+            grid.innerHTML = html;
+        }
+
+        function switchXrayLang(lang) {
+            xrayLanguage = lang;
+            play8BitTone('click');
+            document.getElementById('xrayBtnPython').className = lang === 'python'
+                ? 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-brand-indigo text-white cursor-pointer'
+                : 'px-2.5 py-1 rounded-lg text-[11px] font-bold text-indigo-200 hover:text-white cursor-pointer';
+            document.getElementById('xrayBtnJs').className = lang === 'js'
+                ? 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-brand-indigo text-white cursor-pointer'
+                : 'px-2.5 py-1 rounded-lg text-[11px] font-bold text-indigo-200 hover:text-white cursor-pointer';
+            document.getElementById('xrayLangTag').textContent = lang === 'python' ? 'rocket_mission.py' : 'rocketMission.js';
+            renderScriptAndXray();
+        }
+
+        function addCommand(cmd) {
+            if (sbRunning) return;
+            if (sbScript.length >= 14) {
+                showToast('Лимит 14 блоков', 'Удалите лишний блок или запустите ракету!', '⚠️');
+                return;
+            }
+            play8BitTone('click');
+            sbScript.push(cmd);
+            renderScriptAndXray();
+        }
+
+        function removeCommand(idx) {
+            if (sbRunning) return;
+            play8BitTone('click');
+            sbScript.splice(idx, 1);
+            renderScriptAndXray();
+        }
+
+        function clearScript() {
+            if (sbRunning) return;
+            sbScript = [];
+            resetSandboxPosition();
+            renderScriptAndXray();
+        }
+
+        function renderScriptAndXray(activeStep = -1) {
+            document.getElementById('scriptCount').textContent = sbScript.length;
+            const ws = document.getElementById('scriptWorkspace');
+            const xray = document.getElementById('xrayCodeBox');
+
+            if (sbScript.length === 0) {
+                ws.innerHTML = `<span class="text-xs text-indigo-300/60 py-2">Нажимайте на цветные блоки выше, чтобы собрать алгоритм...</span>`;
+                xray.innerHTML = xrayLanguage === 'python'
+                    ? `<div class="text-slate-500"># Добавьте первый блок слева,<br># чтобы увидеть код на Python!</div>`
+                    : `<div class="text-slate-500">// Добавьте первый блок слева,<br>// чтобы увидеть код на JavaScript!</div>`;
+                return;
+            }
+
+            ws.innerHTML = sbScript.map((cmd, i) => {
+                const m = cmdCatalog[cmd];
+                const exec = i === activeStep ? 'executing' : '';
+                return `
+                    <div class="scratch-block ${m.color} ${exec} px-3 py-1.5 rounded-xl text-white font-bold text-xs flex items-center gap-2">
+                        <span>${i + 1}. ${m.label}</span>
+                        <button onclick="removeCommand(${i})" class="w-4 h-4 rounded bg-black/25 hover:bg-black/45 flex items-center justify-center text-[10px] cursor-pointer">✕</button>
+                    </div>
+                `;
+            }).join('');
+
+            const headerLine = xrayLanguage === 'python'
+                ? `<div class="text-emerald-400">def run_rocket_mission():</div>`
+                : `<div class="text-sky-400">async function runRocketMission() {</div>`;
+            const footerLine = xrayLanguage === 'python'
+                ? `<div class="text-slate-400 pt-1">run_rocket_mission()</div>`
+                : `<div class="text-sky-400">}</div>`;
+
+            const bodyLines = sbScript.map((cmd, i) => {
+                const codeStr = xrayLanguage === 'python' ? cmdCatalog[cmd].py : cmdCatalog[cmd].js;
+                const activeCls = i === activeStep ? 'active-line font-bold' : 'text-indigo-200';
+                return `<div class="xray-line ${activeCls} pl-4 py-0.5 rounded transition-colors"><span class="text-slate-500 mr-2">${i + 1}</span>${codeStr}</div>`;
+            }).join('');
+
+            xray.innerHTML = headerLine + bodyLines + footerLine;
+        }
+
+        const waitMs = ms => new Promise(r => setTimeout(r, ms));
+
+        async function runSandboxScript() {
+            if (sbRunning) return;
+            if (sbScript.length === 0) {
+                showToast('Алгоритм пуст', 'Добавьте блоки команд перед запуском!', '💡');
+                return;
+            }
+            if (isEditingGrid) finishEditingLevel();
+
+            sbRunning = true;
+            document.getElementById('sandboxWinBanner').classList.add('hidden');
+            const lvl = getCurrentLevelObj();
+            sbPos = { x: lvl.start.x, y: lvl.start.y, dir: lvl.start.dir, starsCollected: [] };
+            renderSandboxGrid();
+
+            addXP(50, 'Запуск программы в Scratch-песочнице!', 'sb_run_once');
+
+            const dirs = [{ dx: 1, dy: 0 }, { dx: 0, dy: 1 }, { dx: -1, dy: 0 }, { dx: 0, dy: -1 }];
+            let failed = false;
+
+            for (let i = 0; i < sbScript.length; i++) {
+                renderScriptAndXray(i);
+                const cmd = sbScript[i];
+
+                if (cmd === 'right') {
+                    sbPos.dir = (sbPos.dir + 1) % 4;
+                    play8BitTone('click');
+                    renderSandboxGrid();
+                    await waitMs(380);
+                } else if (cmd === 'left') {
+                    sbPos.dir = (sbPos.dir + 3) % 4;
+                    play8BitTone('click');
+                    renderSandboxGrid();
+                    await waitMs(380);
+                } else if (cmd === 'forward') {
+                    failed = await stepRocket(1, dirs, lvl);
+                    if (failed) break;
+                } else if (cmd === 'repeat3') {
+                    for (let k = 0; k < 3; k++) {
+                        failed = await stepRocket(1, dirs, lvl);
+                        if (failed) break;
+                    }
+                    if (failed) break;
+                } else if (cmd === 'jump') {
+                    const d = dirs[sbPos.dir];
+                    const nx = sbPos.x + d.dx * 2;
+                    const ny = sbPos.y + d.dy * 2;
+                    if (nx < 0 || nx >= 6 || ny < 0 || ny >= 5 || lvl.asteroids.some(a => a.x === nx && a.y === ny)) {
+                        failed = true;
+                        showToast('Прыжок не удался!', 'В точке приземления астероид или край карты.', '☄️');
+                        break;
+                    }
+                    sbPos.x = nx;
+                    sbPos.y = ny;
+                    collectStarsAtPos(lvl);
+                    renderSandboxGrid();
+                    await waitMs(440);
+                }
+            }
+
+            renderScriptAndXray(-1);
+            sbRunning = false;
+
+            const allStars = sbPos.starsCollected.length === lvl.stars.length;
+            const atPortal = sbPos.x === lvl.portal.x && sbPos.y === lvl.portal.y;
+
+            if (!failed && allStars && atPortal) {
+                play8BitTone('win');
+                launchConfetti();
+                const banner = document.getElementById('sandboxWinBanner');
+                banner.classList.remove('hidden');
+                const nextBtn = document.getElementById('sbNextLevelBtn');
+                if (typeof activeSbMode === 'number' && activeSbMode < presetLevels.length - 1) {
+                    nextBtn.textContent = 'Следующий уровень →';
+                    nextBtn.onclick = () => loadSandboxLevel(activeSbMode + 1);
+                } else {
+                    nextBtn.textContent = 'Записаться на пробный урок 🚀';
+                    nextBtn.onclick = () => openTrialModal('Успешное прохождение Scratch-песочницы');
+                }
+                addXP(100, `Пройден ${lvl.title}!`, `sb_win_${activeSbMode}`);
+            } else if (!failed) {
+                showToast('Почти готово!', 'Нужно собрать все звёзды ⭐ и остановиться в портале 🌀.', '🌀');
+            }
+        }
+
+        async function stepRocket(count, dirs, lvl) {
+            for (let s = 0; s < count; s++) {
+                const d = dirs[sbPos.dir];
+                const nx = sbPos.x + d.dx;
+                const ny = sbPos.y + d.dy;
+                if (nx < 0 || nx >= 6 || ny < 0 || ny >= 5) {
+                    showToast('Край космодрома!', 'Поверните ракету вовремя.', '🚧');
+                    return true;
+                }
+                if (lvl.asteroids.some(a => a.x === nx && a.y === ny)) {
+                    showToast('Столкновение с астероидом!', 'Попробуйте объехать или перепрыгнуть.', '☄️');
+                    return true;
+                }
+                sbPos.x = nx;
+                sbPos.y = ny;
+                collectStarsAtPos(lvl);
+                renderSandboxGrid();
+                await waitMs(380);
+            }
+            return false;
+        }
+
+        function collectStarsAtPos(lvl) {
+            lvl.stars.forEach((st, idx) => {
+                if (st.x === sbPos.x && st.y === sbPos.y && !sbPos.starsCollected.includes(idx)) {
+                    sbPos.starsCollected.push(idx);
+                    play8BitTone('star');
+                }
+            });
+        }
+
+        // ==================== 7. СРАВНЕНИЕ ЯЗЫКОВ И СРЕД ====================
+        const toolsData = {
+            scratch: {
+                age: '6–9 лет',
+                pros: 'Без синтаксических ошибок, яркие блоки, мгновенная анимация',
+                project: 'Интерактивный мультфильм или космическая аркада за 1 урок',
+                title: 'Scratch — визуальный конструктор алгоритмов',
+                desc: 'Идеален для первого знакомства с циклами, условиями и координатами. Дети собирают логику из цветных блоков, как конструктор LEGO.'
+            },
+            roblox: {
+                age: '9–13 лет',
+                pros: 'Любимая 3D-платформа детей, реальный скриптовый язык Lua',
+                project: 'Полоса препятствий (Obby) с телепортами и магазином монет',
+                title: 'Roblox Studio — 3D-геймдев и язык Lua',
+                desc: 'Ребёнок строит собственный 3D-мир и оживляет его с помощью скриптов на Lua, учится работать с физикой и событиями.'
+            },
+            minecraft: {
+                age: '8–12 лет',
+                pros: 'Программирование робота-Агента блоками, JS или Python',
+                project: 'Автоматический строитель замков и лабиринтов в 3D',
+                title: 'Minecraft Education — алгоритмы внутри любимой игры',
+                desc: 'Отличный мостик от визуальных блоков к текстовому коду: ребёнок пишет команды для виртуального помощника в знакомой вселенной.'
+            },
+            python: {
+                age: '12–16 лет',
+                pros: 'Читаемый синтаксис, главный язык для AI, ботов и анализа данных',
+                project: 'Умный Telegram-бот или 2D-игра на библиотеке Pygame',
+                title: 'Python — взрослый язык с дружелюбным входом',
+                desc: 'На Python работают сервисы Google и современные нейросети. Подростки быстро создают полезные боты и игры для своего портфолио.'
+            }
+        };
+
+        function switchToolTab(key) {
+            play8BitTone('click');
+            document.querySelectorAll('.tool-tab').forEach(btn => {
+                btn.className = 'tool-tab flex-1 min-w-[125px] py-3 px-4 rounded-xl font-bold text-sm transition-all text-brand-dark dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer';
+            });
+            document.getElementById(`tab-${key}`).className = 'tool-tab flex-1 min-w-[125px] py-3 px-4 rounded-xl font-bold text-sm transition-all bg-brand-indigo text-white shadow-sm cursor-pointer';
+
+            const d = toolsData[key];
+            document.getElementById('toolContentCard').innerHTML = `
+                <div class="space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-brand-dark dark:text-white">${d.title}</h3>
+                        <span class="px-3.5 py-1 rounded-full bg-brand-mintLight dark:bg-emerald-950 text-brand-mint font-bold text-xs">Возраст: ${d.age}</span>
+                    </div>
+                    <p class="text-sm sm:text-base text-brand-dark/85 dark:text-slate-300 leading-relaxed">${d.desc}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80">
+                            <div class="text-xs font-bold uppercase text-brand-muted dark:text-slate-400">Главные плюсы</div>
+                            <div class="text-sm font-bold text-brand-dark dark:text-white mt-1">${d.pros}</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80">
+                            <div class="text-xs font-bold uppercase text-brand-muted dark:text-slate-400">Пример первого проекта</div>
+                            <div class="text-sm font-bold text-brand-indigo dark:text-indigo-400 mt-1">${d.project}</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ==================== 8. ЛАБОРАТОРИЯ ОТЛАДКИ «ПОЧИНИ БАГ!» (DEBUG LAB) ====================
+        const debugChallenges = [
+            {
+                desc: 'Баг #1 (Прыжок героя): При нажатии пробела кот улетает вниз под землю вместо прыжка вверх! Найдите ошибочную строку:',
+                bugLine: 2,
+                lines: [
+                    'def on_space_pressed():',
+                    '    player.play_sound("jump.wav")',
+                    '    player.y = player.y - 120  # Ось Y направлена вверх!',
+                    '    player.update_screen()'
+                ],
+                fixedLine: '    player.y = player.y + 120  # Исправлено: прыжок вверх! 🚀',
+                explanation: 'Отлично! Вместо вычитания (-120) нужно прибавлять (+120) к координате Y, чтобы герой прыгал вверх.',
+                renderStage: (fixed) => fixed
+                    ? `<svg viewBox="0 0 220 110" class="w-48 h-24"><line x1="10" y1="92" x2="210" y2="92" stroke="#10B981" stroke-width="4"/><text x="95" y="42" font-size="34">🐱🚀</text><text x="58" y="75" fill="#10B981" font-size="11" font-weight="bold">Ура! Прыжок вверх!</text></svg>`
+                    : `<svg viewBox="0 0 220 110" class="w-48 h-24"><line x1="10" y1="45" x2="210" y2="45" stroke="#F43F5E" stroke-width="4"/><text x="95" y="95" font-size="32">🐱💥</text><text x="45" y="25" fill="#FDA4AF" font-size="11" font-weight="bold">Кот провалился вниз!</text></svg>`
+            },
+            {
+                desc: 'Баг #2 (Счётчик монет): Игрок собирает золотые звёзды, но счёт на экране уменьшается! Кликните на строку с багом:',
+                bugLine: 2,
+                lines: [
+                    'if rocket.touches("star"):',
+                    '    star.hide()',
+                    '    score = score - 10',
+                    '    ui.show_score(score)'
+                ],
+                fixedLine: '    score = score + 10  # Исправлено: начисляем бонус! ⭐',
+                explanation: 'Верно! Оператор «-» отнимал очки при сборе звезды. Заменили на «+ 10»!',
+                renderStage: (fixed) => fixed
+                    ? `<div class="text-center"><div class="text-3xl mb-1">⭐ +10 XP</div><div class="font-mono text-emerald-400 font-bold text-sm">SCORE: 100</div></div>`
+                    : `<div class="text-center"><div class="text-3xl mb-1">⭐ -10?!</div><div class="font-mono text-rose-400 font-bold text-sm">SCORE: -30</div></div>`
+            },
+            {
+                desc: 'Баг #3 (Бесконечный цикл): Робот-строитель должен поставить 5 блоков стены, но зависает навсегда! Найдите ошибку:',
+                bugLine: 1,
+                lines: [
+                    'blocks = 0',
+                    'while blocks >= 0:  # Условие всегда истинно!',
+                    '    agent.place_block()',
+                    '    blocks += 1'
+                ],
+                fixedLine: 'while blocks < 5:  # Исправлено: ровно 5 блоков! 🧱',
+                explanation: 'Браво! Условие «>= 0» выполнялось бесконечно. Теперь цикл остановится ровно после 5 блоков.',
+                renderStage: (fixed) => fixed
+                    ? `<div class="text-center"><div class="text-2xl tracking-widest mb-1">🧱🧱🧱🧱🧱</div><div class="text-xs text-emerald-400 font-bold">Построено 5/5 блоков!</div></div>`
+                    : `<div class="text-center"><div class="text-2xl animate-pulse mb-1">🧱🧱🧱🧱🧱🧱🧱...</div><div class="text-xs text-rose-400 font-bold">Ошибка: цикл завис!</div></div>`
+            }
+        ];
+
+        let currentDbgIdx = 0;
+        let dbgFixedState = [false, false, false];
+
+        function loadDebugLevel(idx) {
+            currentDbgIdx = idx;
+            play8BitTone('click');
+            document.querySelectorAll('.dbg-tab').forEach((t, i) => {
+                t.className = i === idx
+                    ? 'dbg-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-indigo text-white cursor-pointer'
+                    : 'dbg-tab px-3 py-1.5 rounded-lg text-xs font-bold text-brand-muted dark:text-slate-300 cursor-pointer';
+            });
+
+            const ch = debugChallenges[idx];
+            const isFixed = dbgFixedState[idx];
+            document.getElementById('dbgTaskDesc').textContent = ch.desc;
+            document.getElementById('dbgCanvasStage').innerHTML = ch.renderStage(isFixed);
+            document.getElementById('dbgStatusBadge').textContent = isFixed ? '✓ Баг исправлен' : '● Есть баг';
+            document.getElementById('dbgStatusBadge').className = isFixed
+                ? 'px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold'
+                : 'px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 font-bold';
+            document.getElementById('dbgExplanation').textContent = isFixed ? ch.explanation : 'Нажмите на ошибочную строку кода слева!';
+
+            document.getElementById('dbgCodeLines').innerHTML = ch.lines.map((line, lineIdx) => {
+                const text = (isFixed && lineIdx === ch.bugLine) ? ch.fixedLine : line;
+                const rowStyle = (isFixed && lineIdx === ch.bugLine)
+                    ? 'bg-emerald-500/20 border-l-4 border-emerald-400 text-emerald-200'
+                    : 'hover:bg-white/10 border-l-4 border-transparent text-indigo-200';
+                return `
+                    <div onclick="clickDebugLine(${lineIdx})" class="${rowStyle} px-3 py-2 rounded-lg cursor-pointer transition-all flex items-center gap-3">
+                        <span class="text-slate-500 select-none">${lineIdx + 1}</span>
+                        <span class="whitespace-pre-wrap">${text}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function clickDebugLine(lineIdx) {
+            const ch = debugChallenges[currentDbgIdx];
+            if (dbgFixedState[currentDbgIdx]) return;
+
+            if (lineIdx === ch.bugLine) {
+                dbgFixedState[currentDbgIdx] = true;
+                play8BitTone('win');
+                loadDebugLevel(currentDbgIdx);
+                addXP(45, `Исправлен баг #${currentDbgIdx + 1} в Debug Lab!`, `dbg_fix_${currentDbgIdx}`);
+            } else {
+                play8BitTone('click');
+                showToast('Эта строка работает верно', 'Поищите ошибку в другой строке кода!', '🔍');
+            }
+        }
+
+        // ==================== 9. КОНСТРУКТОР МАРШРУТА (WIZARD 20 СЕКУНД) ====================
+        let wizardData = { age: '9-11', hobby: 'games', exp: 'zero' };
+
+        function goToWizardStep(step) {
+            play8BitTone('click');
+            document.querySelectorAll('.wizard-step').forEach(s => s.classList.add('hidden'));
+            document.getElementById('wizardResult').classList.add('hidden');
+            document.getElementById(`wizardStep${step}`).classList.remove('hidden');
+            document.getElementById('wizardStepIndicator').textContent = `Шаг ${step} из 3`;
+            document.getElementById('wizardProgress').style.width = `${(step / 3) * 100}%`;
+        }
+
+        function selectWizardAge(age) {
+            wizardData.age = age;
+            goToWizardStep(2);
+        }
+        function selectWizardHobby(hobby) {
+            wizardData.hobby = hobby;
+            goToWizardStep(3);
+        }
+
+        function finishWizard(exp) {
+            wizardData.exp = exp;
+            document.querySelectorAll('.wizard-step').forEach(s => s.classList.add('hidden'));
+            document.getElementById('wizardStepIndicator').textContent = 'Маршрут готов!';
+            document.getElementById('wizardProgress').style.width = '100%';
+
+            const plan = generatePlan(wizardData);
+            document.getElementById('wizCourseTitle').textContent = plan.title;
+            document.getElementById('wizCourseDesc').textContent = plan.desc;
+            document.getElementById('wizProjectsList').innerHTML = plan.projects.map((p, i) => `
+                <div class="p-3.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                    <div class="text-[11px] font-extrabold text-brand-indigo dark:text-indigo-400">Проект #${i + 1}</div>
+                    <div class="text-xs sm:text-sm font-bold text-brand-dark dark:text-white mt-0.5">${p}</div>
+                </div>
+            `).join('');
+
+            document.getElementById('wizApplySidebarBtn').onclick = () => {
+                applyRouteToSidebarForm(plan.title, wizardData.age);
+            };
+
+            document.getElementById('wizardResult').classList.remove('hidden');
+            addXP(40, 'Подобран персональный маршрут обучения!', 'wizard_done');
+        }
+
+        function generatePlan({ age, hobby }) {
+            if (age === '6-8') {
+                return {
+                    title: 'Scratch Junior & Логика мышления (6–8 лет)',
+                    desc: 'Игровой курс без сложного текста: развиваем алгоритмическое мышление и создаём первые мультфильмы.',
+                    projects: ['Анимированная сказка', 'Космический лабиринт', 'Своя мини-игра со счётом']
+                };
+            }
+            if (age === '9-11') {
+                return hobby === 'animation'
+                    ? {
+                        title: 'Геймдизайн и анимация в Scratch + 3D (9–11 лет)',
+                        desc: 'Создание собственных персонажей, покадровая анимация и программирование игровой механики.',
+                        projects: ['Мультфильм с диалогами', 'Платформер с уровнями', '3D-остров приключений']
+                    }
+                    : {
+                        title: 'Разработка игр в Roblox Studio + Lua (9–11 лет)',
+                        desc: 'Проектирование 3D-миров и написание первых текстовых скриптов на языке Lua.',
+                        projects: ['Полоса препятствий Obby', 'Симулятор сбора кристаллов', 'Квест с телепортами']
+                    };
+            }
+            if (hobby === 'web') {
+                return {
+                    title: 'Веб-разработка: HTML, CSS и JavaScript (12–16 лет)',
+                    desc: 'Создание адаптивных сайтов, интерактивных приложений и дизайн-проектов в портфолио.',
+                    projects: ['Сайт-портфолио', 'Интерактивный квиз на JS', 'Веб-приложение с API']
+                };
+            }
+            return {
+                title: 'Python: от алгоритмов до Telegram-ботов и AI (12–16 лет)',
+                desc: 'Освоение главного языка современной разработки с созданием ботов, игр и нейросетевых проектов.',
+                projects: ['Умный Telegram-бот', '2D-аркада на Pygame', 'AI-генератор историй']
+            };
+        }
+
+        function applyRouteToSidebarForm(trackTitle, age) {
+            play8BitTone('click');
+            document.getElementById('sidebarTrackInput').value = trackTitle;
+            document.getElementById('sidebarSelectedTrack').textContent = `Выбран маршрут: ${trackTitle}`;
+            document.getElementById('sidebarAgeSelect').value = age;
+
+            const card = document.getElementById('sidebarFormCard');
+            card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            card.classList.add('ring-4', 'ring-brand-coral/50');
+            setTimeout(() => card.classList.remove('ring-4', 'ring-brand-coral/50'), 2000);
+            showToast('Маршрут подставлен в форму!', 'Заполните имя и контакт в правой карточке записи.', '🧭');
+        }
+
+        // ==================== 10. ПРОГРЕСС ЧЕРЕЗ 1 / 3 / 6 / 12 МЕСЯЦЕВ ====================
+        const milestonesData = {
+            '1m': {
+                title: 'Через 1 месяц (4 урока): Первый осознанный проект',
+                independence: 35,
+                skills: ['Базовые алгоритмы и циклы', 'Работа с координатами X/Y', 'Понимание логики «Если → То»'],
+                artifact: 'Рабочая мини-игра или интерактивная сцена, собранная вместе с наставником.'
+            },
+            '3m': {
+                title: 'Через 3 месяца (12 уроков): Уверенный старт в геймдеве',
+                independence: 60,
+                skills: ['Переменные и подсчёт очков', 'Работа со звуком, физикой и уровнями', 'Самостоятельный поиск простых багов'],
+                artifact: 'Полноценная многоуровневая игра, которую ребёнок с гордостью показывает друзьям.'
+            },
+            '6m': {
+                title: 'Через 6 месяцев (24 урока): Переход к сложной логике и скриптам',
+                independence: 80,
+                skills: ['Функции, списки и события', 'Первые текстовые скрипты (Lua / Python)', 'Проектирование собственной игровой механики'],
+                artifact: 'Портфолио из 4–5 разноплановых проектов и защита собственной идеи.'
+            },
+            '12m': {
+                title: 'Через 12 месяцев (48 уроков): Юный разработчик с портфолио',
+                independence: 95,
+                skills: ['Уверенное владение выбранным стеком', 'Архитектура приложения и отладка', 'Навык презентации продукта'],
+                artifact: 'Собственный 3D-мир, Telegram-бот или веб-сайт, опубликованный в сети.'
+            }
+        };
+
+        function switchMilestone(key) {
+            play8BitTone('click');
+            ['1m', '3m', '6m', '12m'].forEach(k => {
+                document.getElementById(`msBtn${k}`).className = k === key
+                    ? 'ms-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-extrabold bg-brand-indigo text-white shadow-sm transition-all cursor-pointer'
+                    : 'ms-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-extrabold text-brand-muted dark:text-slate-300 transition-all cursor-pointer';
+            });
+
+            const m = milestonesData[key];
+            document.getElementById('milestoneContent').innerHTML = `
+                <h3 class="text-lg sm:text-xl font-extrabold text-brand-dark dark:text-white">${m.title}</h3>
+                <div>
+                    <div class="flex justify-between text-xs font-bold mb-1.5">
+                        <span class="text-brand-muted dark:text-slate-400">Уровень самостоятельности ребёнка</span>
+                        <span class="text-brand-mint font-mono">${m.independence}%</span>
+                    </div>
+                    <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                        <div class="h-full bg-brand-mint rounded-full transition-all duration-500" style="width:${m.independence}%"></div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 space-y-1.5">
+                        <div class="text-xs font-extrabold uppercase text-brand-indigo dark:text-indigo-400">Освоенные навыки:</div>
+                        ${m.skills.map(s => `<div class="text-xs sm:text-sm text-brand-dark dark:text-slate-200">✓ ${s}</div>`).join('')}
+                    </div>
+                    <div class="p-4 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/50 border border-indigo-200/70 dark:border-indigo-800">
+                        <div class="text-xs font-extrabold uppercase text-brand-coral">Главный результат в портфолио:</div>
+                        <p class="text-xs sm:text-sm font-semibold text-brand-dark dark:text-white mt-1.5">${m.artifact}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ==================== 11. ПРОЕКТЫ УЧЕНИКОВ (ФИЛЬТР + МОДАЛКА С ДЕМО) ====================
+        function filterProjects(type) {
+            play8BitTone('click');
+            document.querySelectorAll('.proj-filter-btn').forEach(btn => {
+                btn.className = btn.dataset.pfilter === type
+                    ? 'proj-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-brand-dark dark:bg-brand-indigo text-white cursor-pointer'
+                    : 'proj-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-brand-dark dark:text-slate-200 cursor-pointer';
+            });
+            document.querySelectorAll('.project-card').forEach(c => {
+                c.classList.toggle('hidden', type !== 'all' && c.dataset.ptype !== type);
+            });
+        }
+
+        const studentProjects = [
+            {
+                tag: 'Scratch • 8 лет',
+                title: '«Космический кот»',
+                author: 'Автор: Артём, 8 лет',
+                code: `Когда нажат [Зелёный флажок]\nустановить [Очки v] в (0)\nвсегда\n  если <касается [Звезда v]?> то\n    изменить [Очки v] на (10)\n  конец\nконец`
+            },
+            {
+                tag: 'Roblox Lua • 11 лет',
+                title: '«Генератор 3D-порталов»',
+                author: 'Автор: София, 11 лет',
+                code: `local function spawnPlatform(color)\n    local part = Instance.new("Part")\n    part.BrickColor = BrickColor.new(color)\n    part.Parent = workspace\nend`
+            },
+            {
+                tag: 'Python • 13 лет',
+                title: '«AI-тренажёр слов»',
+                author: 'Автор: Максим, 13 лет',
+                code: `words = {"rocket": "ракета", "code": "код"}\ndef check_word(w, ans):\n    return "Верно! +10 XP" if ans.lower() == words[w] else "Попробуй ещё!"`
+            }
+        ];
+
+        let demoScore = 0;
+        let demoBlocks = ['🟦', '🟩'];
+
+        function openProjectModal(idx) {
+            play8BitTone('click');
+            const p = studentProjects[idx];
+            document.getElementById('projModalTag').textContent = p.tag;
+            document.getElementById('projModalTitle').textContent = p.title;
+            document.getElementById('projModalAuthor').textContent = p.author;
+            document.getElementById('projModalCode').textContent = p.code;
+
+            demoScore = 0;
+            demoBlocks = ['🟦', '🟩'];
+            const demoPane = document.getElementById('pmDemoPane');
+            if (idx === 0) {
+                demoPane.innerHTML = `
+                    <div class="flex justify-between text-xs text-indigo-200 mb-3"><span>Кликайте по звёздам!</span><span id="pDemoScore" class="font-mono font-bold text-amber-300">Очки: 0</span></div>
+                    <div class="flex items-center justify-around py-5 bg-slate-800 rounded-xl">
+                        <span class="text-4xl">🐱🚀</span>
+                        <button onclick="demoScore+=10; play8BitTone('star'); document.getElementById('pDemoScore').textContent='Очки: '+demoScore;" class="px-4 py-2.5 rounded-xl bg-amber-400 text-slate-950 font-extrabold text-xs cursor-pointer">⭐ Поймать звезду (+10)</button>
+                    </div>`;
+            } else if (idx === 1) {
+                demoPane.innerHTML = `
+                    <div class="text-xs text-indigo-200 mb-2">Спавн объектов в Workspace:</div>
+                    <div id="pDemoBlocks" class="p-4 bg-slate-800 rounded-xl text-2xl text-center mb-3">${demoBlocks.join(' ')}</div>
+                    <div class="flex gap-2">
+                        <button onclick="demoBlocks.push('🟧'); play8BitTone('click'); document.getElementById('pDemoBlocks').textContent=demoBlocks.join(' ');" class="flex-1 py-2 rounded-xl bg-brand-coral text-xs font-bold cursor-pointer">+ Блок</button>
+                        <button onclick="demoBlocks.push('🌀'); play8BitTone('star'); document.getElementById('pDemoBlocks').textContent=demoBlocks.join(' ');" class="flex-1 py-2 rounded-xl bg-brand-indigo text-xs font-bold cursor-pointer">+ Портал</button>
+                    </div>`;
+            } else {
+                demoPane.innerHTML = `
+                    <div class="text-xs text-indigo-200 mb-2">Мини-тест Python-бота: Перевод слова <code class="text-amber-300">"Rocket"</code>?</div>
+                    <div class="flex gap-2 mb-2">
+                        <button onclick="play8BitTone('star'); document.getElementById('pBotAns').textContent='🤖 Бот: Верно! +10 баллов 🚀';" class="px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs cursor-pointer">Ракета</button>
+                        <button onclick="play8BitTone('click'); document.getElementById('pBotAns').textContent='🤖 Бот: Попробуй ещё раз!';" class="px-4 py-2 rounded-xl bg-white/15 text-xs font-bold cursor-pointer">Самокат</button>
+                    </div>
+                    <div id="pBotAns" class="text-xs text-emerald-300 font-bold">Выберите ответ выше</div>`;
+            }
+
+            switchProjectModalTab('demo');
+            const m = document.getElementById('projectModal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+            addXP(25, `Запущено живое демо: ${p.title}`, `proj_demo_${idx}`);
+        }
+
+        function switchProjectModalTab(tab) {
+            document.getElementById('pmTabDemo').className = tab === 'demo' ? 'flex-1 py-2 px-3 rounded-lg text-xs font-bold bg-brand-indigo text-white cursor-pointer' : 'flex-1 py-2 px-3 rounded-lg text-xs font-bold text-brand-muted dark:text-slate-300 cursor-pointer';
+            document.getElementById('pmTabCode').className = tab === 'code' ? 'flex-1 py-2 px-3 rounded-lg text-xs font-bold bg-brand-indigo text-white cursor-pointer' : 'flex-1 py-2 px-3 rounded-lg text-xs font-bold text-brand-muted dark:text-slate-300 cursor-pointer';
+            document.getElementById('pmDemoPane').classList.toggle('hidden', tab !== 'demo');
+            document.getElementById('pmCodePane').classList.toggle('hidden', tab !== 'code');
+        }
+
+        function closeProjectModal() {
+            const m = document.getElementById('projectModal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        // ==================== 12. КУРСЫ ПО ВОЗРАСТАМ + СИМУЛЯТОР ДИАЛОГА ====================
+        function filterCourses(age) {
+            play8BitTone('click');
+            document.querySelectorAll('.course-filter-btn').forEach(b => {
+                b.className = b.dataset.filter === age
+                    ? 'course-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-brand-dark dark:bg-brand-indigo text-white cursor-pointer'
+                    : 'course-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-brand-dark dark:text-slate-200 cursor-pointer';
+            });
+            document.querySelectorAll('.course-card').forEach(card => {
+                card.classList.toggle('hidden', age !== 'all' && card.dataset.age !== age);
+            });
+        }
+
+        function chooseParentReply(choice) {
+            const bar = document.getElementById('childMotivationBar');
+            const label = document.getElementById('motivationScoreLabel');
+            const out = document.getElementById('parentSimOutcome');
+            const head = document.getElementById('outcomeHeader');
+            const txt = document.getElementById('outcomeText');
+
+            out.classList.remove('hidden');
+
+            if (choice === 'control') {
+                bar.style.width = '25%';
+                bar.className = 'h-full bg-rose-500 rounded-full transition-all duration-500';
+                label.textContent = 'Мотивация ребёнка: 25%';
+                out.className = 'p-4 rounded-2xl border-2 border-rose-300 bg-rose-50/80 dark:bg-rose-950/50 animate-pop';
+                head.textContent = '😔 Ребёнок отходит от компьютера: «Ну вот, ты сам всё сделал, это больше не моя игра»';
+                txt.textContent = 'Когда взрослый забирает мышку, ребёнок теряет чувство авторства. Лучше задать наводящий вопрос!';
+                play8BitTone('click');
+            } else if (choice === 'pressure') {
+                bar.style.width = '15%';
+                bar.className = 'h-full bg-rose-600 rounded-full transition-all duration-500';
+                label.textContent = 'Мотивация ребёнка: 15%';
+                out.className = 'p-4 rounded-2xl border-2 border-rose-300 bg-rose-50/80 dark:bg-rose-950/50 animate-pop';
+                head.textContent = '😣 Ребёнок закрывает вкладку: «Я так и знал, что у меня не получится»';
+                txt.textContent = 'Ошибки в коде — нормальная часть работы даже у сеньор-разработчиков. Критика за баг убивает интерес к экспериментам.';
+                play8BitTone('click');
+            } else {
+                bar.style.width = '95%';
+                bar.className = 'h-full bg-brand-mint rounded-full transition-all duration-500';
+                label.textContent = 'Мотивация ребёнка: 95% 🔥';
+                out.className = 'p-4 rounded-2xl border-2 border-brand-mint bg-emerald-50/80 dark:bg-emerald-950/50 animate-pop';
+                head.textContent = '🤩 Глаза загорелись: «Смотри, вот этот блок! Кажется, я забыл поставить условие касания!»';
+                txt.textContent = 'Идеально! Вы поддержали интерес, не забрали инициативу и помогли ребёнку самому испытать радость от найденного решения.';
+                addXP(35, 'Освоен навык поддержки без микроменеджмента!', 'parent_sim_win');
+            }
+        }
+
+        function toggleAccordion(btn) {
+            play8BitTone('click');
+            const item = btn.closest('.accordion-item');
+            const wasOpen = item.classList.contains('open');
+            document.querySelectorAll('.accordion-item').forEach(el => el.classList.remove('open'));
+            if (!wasOpen) item.classList.add('open');
+        }
+
+        // ==================== 13. ГЕНЕРАТОР СЕРТИФИКАТА (HTML5 CANVAS -> PNG) ====================
+        function renderCertificateCanvas() {
+            const canvas = document.getElementById('certCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            canvas.width = 900;
+            canvas.height = 540;
+
+            const name = (document.getElementById('certChildName').value || 'Юный Кодер').trim();
+            const power = document.getElementById('certSuperpower').value;
+
+            // Космический градиентный фон
+            const grad = ctx.createLinearGradient(0, 0, 900, 540);
+            grad.addColorStop(0, '#0F172A');
+            grad.addColorStop(0.55, '#1E1B4B');
+            grad.addColorStop(1, '#312E81');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, 900, 540);
+
+            // Декоративные орбиты и звёзды
+            ctx.strokeStyle = 'rgba(129, 140, 248, 0.22)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(760, 120, 140, 0, Math.PI * 2);
+            ctx.stroke();
+
+            ctx.fillStyle = '#FBBF24';
+            [[110, 90], [810, 85], [770, 440], [140, 430], [450, 65]].forEach(([sx, sy]) => {
+                ctx.beginPath();
+                ctx.arc(sx, sy, 3.5, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            // Внутренняя рамка
+            ctx.strokeStyle = '#FF6B35';
+            ctx.lineWidth = 4;
+            ctx.strokeRect(24, 24, 852, 492);
+
+            // Логотип RocketKid
+            ctx.fillStyle = '#A5B4FC';
+            ctx.font = 'bold 20px Inter, sans-serif';
+            ctx.fillText('🚀 ROCKETKID • ОНЛАЙН-ШКОЛА ПРОГРАММИРОВАНИЯ', 60, 82);
+
+            // Заголовок сертификата
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = '800 44px "Plus Jakarta Sans", Inter, sans-serif';
+            ctx.fillText('СЕРТИФИКАТ ПЕРВООТКРЫВАТЕЛЯ', 60, 155);
+
+            ctx.fillStyle = '#CBD5E1';
+            ctx.font = '500 21px Inter, sans-serif';
+            ctx.fillText('Подтверждает, что юный исследователь космоса и кода', 60, 205);
+
+            // Имя ребёнка
+            ctx.fillStyle = '#FBBF24';
+            ctx.font = '800 56px "Plus Jakarta Sans", Inter, sans-serif';
+            ctx.fillText(name, 60, 282);
+
+            // Линия под именем
+            ctx.strokeStyle = 'rgba(255,255,255,0.25)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(60, 302);
+            ctx.lineTo(620, 302);
+            ctx.stroke();
+
+            // Суперсила
+            ctx.fillStyle = '#10B981';
+            ctx.font = 'bold 24px Inter, sans-serif';
+            ctx.fillText(`Открыл суперсилу: ${power}`, 60, 355);
+
+            // Подвал сертификата
+            ctx.fillStyle = '#94A3B8';
+            ctx.font = '600 17px "JetBrains Mono", monospace';
+            ctx.fillText('MISSION_STATUS: READY_TO_CREATE // 2026', 60, 465);
+
+            // Значок медали справа снизу
+            ctx.fillStyle = '#FF6B35';
+            ctx.beginPath();
+            ctx.arc(770, 415, 48, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = 'bold 16px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('LEVEL', 770, 410);
+            ctx.fillText('UP! ★', 770, 432);
+            ctx.textAlign = 'left';
+        }
+
+        function downloadCertificatePNG() {
+            renderCertificateCanvas();
+            const canvas = document.getElementById('certCanvas');
+            const name = (document.getElementById('certChildName').value || 'RocketKid').trim();
+            const link = document.createElement('a');
+            link.download = `RocketKid_Certificate_${name}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+
+            play8BitTone('win');
+            launchConfetti();
+            addXP(30, `Скачан именной сертификат для: ${name}!`, 'cert_downloaded');
+        }
+
+        // ==================== 14. РОКЕТ-ПОМОЩНИК, МОДАЛКИ И SCROLL-SPY ====================
+        function toggleRocketBot() {
+            play8BitTone('click');
+            document.getElementById('rocketBotDrawer').classList.toggle('hidden');
+        }
+
+        const botFaqAnswers = {
+            price: 'Первый пробный урок (45 мин) — бесплатно! Далее стоимость от 950 ₽ за занятие в зависимости от формата.',
+            trial: 'На пробном уроке ребёнок знакомится с наставником, собирает мини-игру и получает персональный план обучения.',
+            pc: 'Подойдёт любой ноутбук или ПК на Windows / macOS с интернетом и микрофоном.',
+            schedule: 'Гибкий график: можно заниматься в будни или выходные в удобное для семьи время.'
+        };
+
+        function askRocketBot(key) {
+            play8BitTone('click');
+            const body = document.getElementById('botChatBody');
+            const msg = document.createElement('div');
+            msg.className = 'p-3 rounded-2xl rounded-tl-none bg-indigo-50 dark:bg-indigo-950/80 border border-indigo-200 dark:border-indigo-800 text-xs text-brand-dark dark:text-slate-200 animate-pop';
+            msg.textContent = botFaqAnswers[key];
+            body.appendChild(msg);
+            body.scrollTop = body.scrollHeight;
+        }
+
+        function openTrialModal(source = '', age = '') {
+            play8BitTone('click');
+            if (source) document.getElementById('modalContextSubtitle').textContent = source;
+            if (age) document.getElementById('modalAgeSelect').value = age;
+            const m = document.getElementById('trialModal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+        function closeTrialModal() {
+            const m = document.getElementById('trialModal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function handleFormSubmit(e, source) {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            const name = fd.get('parentName') || 'Родитель';
+            closeTrialModal();
+            e.target.reset();
+            play8BitTone('win');
+            launchConfetti();
+            showToast('Заявка принята! 🎉', `${name}, методист свяжется с вами в течение 15 минут.`, '🚀');
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+            document.getElementById('menuIconOpen').classList.toggle('hidden');
+            document.getElementById('menuIconClose').classList.toggle('hidden');
+        }
+
+        // Scroll-Spy и прогресс чтения
+        const articleSections = document.querySelectorAll('article section[id]');
+        const tocLinks = document.querySelectorAll('.toc-link');
+
+        window.addEventListener('scroll', () => {
+            const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+            const pct = maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0;
+            document.getElementById('readingProgressBar').style.width = `${Math.min(100, Math.max(0, pct))}%`;
+
+            let activeId = '';
+            articleSections.forEach(sec => {
+                if (window.scrollY >= sec.offsetTop - 165) activeId = sec.id;
+            });
+            tocLinks.forEach(link => {
+                link.classList.toggle('active', activeId && link.getAttribute('href') === `#${activeId}`);
+            });
+        });
+
+        const obs = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('is-visible'); });
+        }, { threshold: 0.06 });
+        document.querySelectorAll('.reveal-on-scroll').forEach(el => obs.observe(el));
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeTrialModal();
+                closeProjectModal();
+                closeXpModal();
+            }
+        });
+
+        // Инициализация всех виджетов при загрузке
+        document.addEventListener('DOMContentLoaded', () => {
+            switchChartMode('ict');
+            loadSandboxLevel(0);
+            switchToolTab('scratch');
+            loadDebugLevel(0);
+            switchMilestone('1m');
+            renderCertificateCanvas();
+        });
+    </script>
+</body>
+</html>
